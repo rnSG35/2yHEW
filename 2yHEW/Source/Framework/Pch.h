@@ -21,6 +21,8 @@
 
 //標準ライブラリ
 #include <memory>		//std::shared_ptr・std::unique_ptr・std::weak_ptr   自動で解放されるポインタ
+//https://qiita.com/hmito/items/9b35a2438a8b8ee4b5af
+//https://qiita.com/N700A/items/3a6ace7388b827351894
 #include <string>		//std::string               ファイルパスなどに使う文字列	
 #include <string_view>	//std::string_view          コピーせずに文字列の一部を扱う(DebugLogの相対パス変換用)	
 #include <vector>		//std::vector               数が変わる配列(m_gameObjects・m_components)	
