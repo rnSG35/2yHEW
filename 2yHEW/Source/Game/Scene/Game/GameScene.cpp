@@ -4,6 +4,7 @@
 
 #include "../../Object/SpriteObject/test/test.h"
 #include "../../Object/SpriteObject/player/Player.h"
+#include "../../Object/SpriteObject/Ground/Ground.h"
 
 #include "../../Component/Transform/CTransform.h"
 
@@ -19,7 +20,7 @@ bool GameScene::Init()
 	//追加した順番に描画される(後の者が手前)
 	AddGameObject<Test>();
 	m_pPlayer = AddGameObject<Player>();
-
+	AddGameObject<Ground>();
 	return InitGameObjects();
 }
 

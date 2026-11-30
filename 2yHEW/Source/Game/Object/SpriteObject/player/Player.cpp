@@ -18,13 +18,13 @@ Player::Player()
 
 void Player::OnInit()
 {
-	// レーザーの位置
+	//位置
 	SetPosition(Float2(500.0f, 0.0f));
 
-	// レーザーのサイズ
+	//サイズ
 	SetSize(Float2(550.0f, 500.0f));
 
-	// 青白いレーザー
+	//色は画像のまま
 	SetColor(COLOR_WHITE);
 
 	// 光なので加算合成

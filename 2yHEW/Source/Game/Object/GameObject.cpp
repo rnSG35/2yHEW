@@ -1,7 +1,7 @@
 ﻿#include "GameObject.h"
 //あとから共通のUpdate()などを追加していく
 
-void GameObject::NotifyCollisioin(eCollisionState state, GameObject* pOther, bool isTrigger)
+void GameObject::NotifyCollision(eCollisionState state, GameObject* pOther, bool isTrigger)
 {
 	//状態とトリガーか同課に合わせて、呼ぶ関数を選ぶ
 
