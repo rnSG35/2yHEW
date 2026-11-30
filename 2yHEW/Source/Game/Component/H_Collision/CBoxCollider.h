@@ -86,7 +86,7 @@ private:
     /// 中心の位置を取得
     /// </summary>
     /// <returns>Float2型の中心座標</returns>
-    Float2 GetCollitionCenter() const;
+    Float2 GetCollisionCenter() const;
 
     //当たり判定の大きさ(x:横幅　y:縦幅)
     Float2 m_collisionSize = FLOAT2_ZERO;

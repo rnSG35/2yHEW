@@ -100,6 +100,11 @@ public:
 	/// <param name="blendMode">ALPHA:通常の合成　ADDITIVE:光などに使う加算合成</param>
 	void SetBlendMode(eSpriteBlendMode blendMode);
 
+	/// <summary>
+	/// 当たり判定に使う大きさを取得する(画像の表示サイズ)
+	/// </summary>
+	/// <returns>Float2型の画像表示サイズ</returns>
+	Float2 GetSize() const override { return m_size; }
 protected:
 
 	virtual void OnInit() {};			//派生用
@@ -108,6 +113,11 @@ protected:
 	virtual void OnUnInit() {};	//派生用
 
 private:
+	/// <summary>
+	/// 当たり判定の大きさを、今の表示サイズに合わせる
+	/// </summary>
+	void UpdateColliderSize();
+
 	//読み込んだTexture
 	std::shared_ptr<Texture> m_texture;
 

@@ -41,7 +41,7 @@ void CollisionManager::UnRegister(CBoxCollider* pCollider)
 void CollisionManager::CheckCollisions()
 {
 	//今のフレームで当たっている相手
-	std::unorderedmap<CBoxCollider*, std::unordered_set<CBoxCollider*>>currentHits;
+	std::unordered_map<CBoxCollider*, std::unordered_set<CBoxCollider*>>currentHits;
 
 	//総当たり
 	for (size_t i = 0; i < m_colliders.size(); i++)
@@ -50,10 +50,10 @@ void CollisionManager::CheckCollisions()
 		{
 			CBoxCollider* pColliderA = m_colliders[i];
 			CBoxCollider* pColliderB = m_colliders[j];
-		
+
 			if (!pColliderA->IsActive() || !pColliderB->IsActive())
 			{
-				continute;
+				continue;
 			}
 			//同じオブジェクトについている当たり判定動詞は調べない
 			if (pColliderA->GetOwner() == pColliderB->GetOwner())
@@ -76,7 +76,7 @@ void CollisionManager::CheckCollisions()
 			{
 				PushOut(*pColliderA, *pColliderB, overlap);
 			}
-		
+
 		}
 	}
 
@@ -94,8 +94,25 @@ void CollisionManager::CheckCollisions()
 		//今当たっている相手：前も当たっていればStay、いなければEnter
 		for (CBoxCollider* pOther : nowHits)
 		{
-			const eCollisionState state = previousHits.contains(pOther) ? eCollisionState::STAY
+			const eCollisionState state = previousHits.contains(pOther) ? eCollisionState::STAY : eCollisionState::ENTER;
+
+			//どちらか片方でもトリガーならOnTriggerを呼ぶ
+			const bool isTrigger = pCollider->IsTrigger() || pOther->IsTrigger();
+			pCollider->GetOwner()->NotifyCollisioin(state, pOther->GetOwner(), isTrigger);
 		}
+
+		//前に当たっていて、今は当たっていない相手:Exit
+		for (CBoxCollider* pOther : previousHits)
+		{
+			if (!nowHits.contains(pOther))
+			{
+				const bool isTrigger = pCollider->IsTrigger() || pOther->IsTrigger();
+				pCollider->GetOwner()->NotifyCollisioin(eCollisionState::EXIT, pOther->GetOwner(), isTrigger);
+			}
+		}
+
+		//次のフレームのために、今の相手を覚えておく
+		previousHits = nowHits;
 	}
 
 }
@@ -110,19 +127,19 @@ void CollisionManager::PushOut(CBoxCollider& colliderA, CBoxCollider& colliderB,
 	{
 		return;
 	}
-	const Float2 centerA = colliderA.GetCenter();
-	const Float2 centerB = colliderB.GetCenter();
+	const Float2 centerA = colliderA.GetCollisionCenter();
+	const Float2 centerB = colliderB.GetCollisionCenter();
 
 	//重なりが小さい方の軸で押し戻す
 	Float3 pushB = FLOAT3_ZERO;
 
 	if (overlap.x < overlap.y)
 	{
-		pushB.x = (centerB.x >= venterA.x) ? overlap.x : -overlap.x;
+		pushB.x = (centerB.x >= centerA.x) ? overlap.x : -overlap.x;
 	}
 	else
 	{
-		pushB.y = (venterB.y >= venterA.y) ? overlap.y : -overlap.y;
+		pushB.y = (centerB.y >= centerA.y) ? overlap.y : -overlap.y;
 	}
 
 	//動かないものは動かさず、両方動く場合は半分ずつ動かす
@@ -130,7 +147,7 @@ void CollisionManager::PushOut(CBoxCollider& colliderA, CBoxCollider& colliderB,
 	{
 		colliderB.m_pTransform->Translate(pushB);
 	}
-	else if (ColliderB.IsStatic())
+	else if (colliderB.IsStatic())
 	{
 		colliderA.m_pTransform->Translate(pushB * -1.0f);
 	}
