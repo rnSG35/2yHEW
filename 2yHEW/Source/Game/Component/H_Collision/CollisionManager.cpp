@@ -45,8 +45,8 @@ void CollisionManager::CheckCollisions()
 
 	//総当たり
 	for (size_t i = 0; i < m_colliders.size(); i++)
-	{
-		for (size_t j = i + i; j < m_colliders.size(); j++)
+	{	//i+1から始めるのは、AとB、BとAを２回調べないようにするため
+		for (size_t j = i + 1; j < m_colliders.size(); j++)
 		{
 			CBoxCollider* pColliderA = m_colliders[i];
 			CBoxCollider* pColliderB = m_colliders[j];
@@ -89,7 +89,7 @@ void CollisionManager::CheckCollisions()
 			continue;
 		}
 		const std::unordered_set<CBoxCollider*>& nowHits = currentHits[pCollider];
-		std::unordered_set<CBoxCollider*>previousHits = pCollider->m_previousHits;
+		std::unordered_set<CBoxCollider*>&previousHits = pCollider->m_previousHits;
 
 		//今当たっている相手：前も当たっていればStay、いなければEnter
 		for (CBoxCollider* pOther : nowHits)

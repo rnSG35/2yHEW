@@ -7,27 +7,30 @@ void GameObject::NotifyCollisioin(eCollisionState state, GameObject* pOther, boo
 
 	//GameObjectとComponentBaseは同名の関数を持っているので
 	//auto引数で、同じ処理を使えるようにする
-	
-	auto call = auto& target;
+	//[&](auto& target){ ... } はラムダ式(その場で作る小さな関数)
+	//[&]   ：state・pOther・isTriggerを中で使えるようにする
+	//auto& ：GameObjectとComponentBaseのどちらでも受け取れるようにする
+	//        (両方とも同じ名前の関数を持っているので、同じ処理を使い回せる)
+	auto call = [&](auto& target)
 
-	{
-		switch (state)
 		{
-		case eCollisionState::ENTER:
-		{
-			isTrigger ? target.OnTriggerEnter(pOther) : target.OnCollisionEnter(pOther);
-			break;
-		}
-		case eCollisionState::STAY:
-		{
-			isTrigger ? target.OnTriggerStay(pOther) : target.OnCollisionStay(pOther);
-			break;
-		}
-		case eCollisionState::EXIT:
-			isTrigger ? target.OnTriggerExit(pOther) : target.OnCollisionExit(pOther);
-			break;
-		}
-	};
+			switch (state)
+			{
+			case eCollisionState::ENTER:
+			{
+				isTrigger ? target.OnTriggerEnter(pOther) : target.OnCollisionEnter(pOther);
+				break;
+			}
+			case eCollisionState::STAY:
+			{
+				isTrigger ? target.OnTriggerStay(pOther) : target.OnCollisionStay(pOther);
+				break;
+			}
+			case eCollisionState::EXIT:
+				isTrigger ? target.OnTriggerExit(pOther) : target.OnCollisionExit(pOther);
+				break;
+			}
+		};
 
 	//自分に知らせる
 	call(*this);

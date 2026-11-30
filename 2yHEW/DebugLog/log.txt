@@ -1,3 +1,4 @@
 [FilePath：Source\Framework\Application\Application.cpp：Line126]起動処理完了 / Startup Complete
-[FilePath：Source\Framework\Texture\TextureManager.cpp：Line61]TextureManager解放完了 / TextureManagerの解放が完了しました
-[FilePath：Source\Framework\Renderer\SpriteRenderer.cpp：Line674]SpriteRenderer終了処理完了 / SpriteRenderer Cleanup Complete
+[FilePath：Source\Game\Object\SpriteObject\Player\Player.cpp：Line108]Playerが何かに当たった
+[FilePath：Source\Game\Object\SpriteObject\Player\Player.cpp：Line108]Playerが何かに当たった
+[FilePath：Source\Game\Object\SpriteObject\Player\Player.cpp：Line108]Playerが何かに当たった

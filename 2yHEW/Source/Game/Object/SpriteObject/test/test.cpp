@@ -4,6 +4,7 @@
 
 #include "../../../Component/ShowObject/CShowObject.h"
 #include "../../../Component/Transform/CTransform.h"
+#include "../../../Component/H_Collision/CBoxCollider.h"
 
 #include "../../../../Framework/DebugSystem/DebugLog.h"
 
@@ -37,6 +38,10 @@ void Test::OnInit()
 	{
 		//DebugLogWrite("CShowObjectのm_owner設定成功");
 	}
+
+	//当たり判定(動かないものとして置く)
+	std::shared_ptr<CBoxCollider> collider = AddComponent<CBoxCollider>(false);
+	collider->SetStatic(true);
 }
 
 void Test::OnUpdate()

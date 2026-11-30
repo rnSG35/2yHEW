@@ -17,6 +17,8 @@ private:
 	void OnDraw() override;
 	void OnUnInit() override;
 
+	void OnCollisionEnter(GameObject* pOther) override;
+
 	//1フレームの動く量(ピクセル)
 	float m_moveSpeed = 4.0f;
 

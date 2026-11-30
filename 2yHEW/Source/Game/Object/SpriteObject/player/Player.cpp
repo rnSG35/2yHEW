@@ -1,9 +1,12 @@
 ﻿#include "Player.h"
 
-#include "../../../Component/Transform/CTransform.h"
 #include "../../../../Framework/Input/input.h"
+
+#include "../../../Component/Transform/CTransform.h"
+#include "../../../Component/H_Collision/CBoxCollider.h"
 //#include "../../../../Framework/Math/MathTypes.h"
 
+#include "../../../../Framework/DebugSystem/DebugLog.h"
 #ifdef _DEBUG
 #include "../../../../../thirdParty/imgui/include/imgui.h"
 #endif
@@ -27,6 +30,9 @@ void Player::OnInit()
 	// 光なので加算合成
 	//SetBlendMode(eSpriteBlendMode::ADDITIVE);
 	m_pPlayerTransform = GetComponent<CTransform>().get();
+
+	//押し戻しありの当たり判定
+	AddComponent<CBoxCollider>(false);
 }
 
 
@@ -95,4 +101,9 @@ void Player::OnDraw()
 void Player::OnUnInit()
 {
 	m_pPlayerTransform = nullptr;
+}
+
+void Player::OnCollisionEnter(GameObject* pOther)
+{
+	DebugLogWrite("Playerが何かに当たった");
 }
