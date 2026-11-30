@@ -76,6 +76,76 @@ void Player::OnUpdate()
 		m_pPlayerTransform->Translate({ moveDirection.x, moveDirection.y, depthAmount });
 	}
 
+	m_gravityVelocity +=
+		m_gravity.GetGravityPower();
+
+
+	//---------------------------------------------------------
+	// 実際に今回移動する重力量
+	//---------------------------------------------------------
+	float gravityX = 0.0f;
+	float gravityY = 0.0f;
+
+
+	//---------------------------------------------------------
+	// 現在の重力方向によって、
+	// XかYのどちらに重力を加えるか変更する
+	//---------------------------------------------------------
+	switch (m_gravity.GetGravityDirection())
+	{
+	case eGravityDirection::UP:
+
+		//-------------------------------------------------
+		// 上方向
+		//-------------------------------------------------
+		gravityY = m_gravityVelocity;
+		break;
+
+
+	case eGravityDirection::DOWN:
+
+		//-------------------------------------------------
+		// 下方向
+		//
+		// 初期状態はここ
+		//-------------------------------------------------
+		gravityY = -m_gravityVelocity;
+		break;
+
+
+	case eGravityDirection::LEFT:
+
+		//-------------------------------------------------
+		// 左方向
+		//-------------------------------------------------
+		gravityX = -m_gravityVelocity;
+		break;
+
+
+	case eGravityDirection::RIGHT:
+
+		//-------------------------------------------------
+		// 右方向
+		//-------------------------------------------------
+		gravityX = m_gravityVelocity;
+		break;
+
+
+	default:
+		break;
+	}
+
+
+	//---------------------------------------------------------
+	// 重力分だけプレイヤーを移動
+	//---------------------------------------------------------
+	m_pPlayerTransform->Translate(
+		{
+			gravityX,
+			gravityY,
+			0.0f
+		});
+
 #ifdef _DEBUG	//デバッグ用画面
 	ImGui::Begin("GameScene Debug");
 
