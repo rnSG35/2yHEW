@@ -1,6 +1,7 @@
 ﻿#pragma once
 #include "../SpriteObjectBase.h"
 
+
 class CTransform;
 
 class Player :
