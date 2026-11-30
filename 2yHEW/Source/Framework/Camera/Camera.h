@@ -41,6 +41,30 @@ public:
 	float GetZoom() const { return m_zoom; }
 
 	/// <summary>
+	/// カメラの回転を設定
+	/// </summary>
+	/// <param name="degrees">回転の角度(度)。プラスでカメラが反時計回りに回る(画面の中は時計回りになる)</param>
+	void SetCameraRotation(float degrees) { m_rotationDegrees = degrees; }
+
+	/// <summary>
+	/// カメラの回転を取得
+	/// </summary>
+	/// <returns>float型の回転の角度(度)</returns>
+	float GetCameraRotation() const { return m_rotationDegrees; }
+
+	/// <summary>
+	/// 今の回転から、指定した量だけ回す
+	/// </summary>
+	/// <param name="degrees">回す量(度)</param>
+	void RotateCamera(float degrees) { m_rotationDegrees += degrees; }
+
+	/// <summary>
+	/// カメラから見た「画面の下」の向きを、ゲームの座標で取得
+	/// </summary>
+	/// <returns>長さ1の向き。回転0のときは(0,-1)</returns>
+	Float2 GetDownDirection() const;
+
+	/// <summary>
 	/// 目標の位置に少しずつ近づける
 	/// </summary>
 	/// <param name="targetPosition">追いかける位置(プレイヤーの位置など)</param>
@@ -61,4 +85,6 @@ private:
 	float m_viewWidth = 1280.0f;
 	float m_viewHeight = 720.0f;
 
+	//カメラの回転(プラスで反時計回り)
+	float m_rotationDegrees = 0.0f;
 };
