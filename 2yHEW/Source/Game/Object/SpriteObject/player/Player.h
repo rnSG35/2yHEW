@@ -1,5 +1,6 @@
 ﻿#pragma once
 #include "../SpriteObjectBase.h"
+#include "../../../Component/k_Gravity/Gravity.h"
 
 
 class CTransform;
@@ -19,6 +20,13 @@ private:
 
 	//1フレームの動く量(ピクセル)
 	float m_moveSpeed = 4.0f;
+
+	//重力関係
+	// プレイヤーにかかる重力を管理
+	Gravity m_gravity;
+
+	// 重力によって蓄積される速度
+	float m_gravityVelocity = 0.0f;
 
 	CTransform* m_pPlayerTransform = nullptr;
 };
