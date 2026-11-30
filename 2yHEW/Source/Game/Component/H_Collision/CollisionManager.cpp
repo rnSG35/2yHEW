@@ -98,7 +98,7 @@ void CollisionManager::CheckCollisions()
 
 			//どちらか片方でもトリガーならOnTriggerを呼ぶ
 			const bool isTrigger = pCollider->IsTrigger() || pOther->IsTrigger();
-			pCollider->GetOwner()->NotifyCollisioin(state, pOther->GetOwner(), isTrigger);
+			pCollider->GetOwner()->NotifyCollision(state, pOther->GetOwner(), isTrigger);
 		}
 
 		//前に当たっていて、今は当たっていない相手:Exit
@@ -107,7 +107,7 @@ void CollisionManager::CheckCollisions()
 			if (!nowHits.contains(pOther))
 			{
 				const bool isTrigger = pCollider->IsTrigger() || pOther->IsTrigger();
-				pCollider->GetOwner()->NotifyCollisioin(eCollisionState::EXIT, pOther->GetOwner(), isTrigger);
+				pCollider->GetOwner()->NotifyCollision(eCollisionState::EXIT, pOther->GetOwner(), isTrigger);
 			}
 		}
 

@@ -52,7 +52,7 @@ public:
 	/// <param name="state">当たり始めた、当たり続けている、離れた</param>
 	/// <param name="pOther">当たった相手</param>
 	/// <param name="isTrigger">trueならOnTrigger、fakseならOnCollisionを呼ぶ</param>
-	void NotifyCollisioin(eCollisionState state, GameObject* pOther, bool isTrigger);
+	void NotifyCollision(eCollisionState state, GameObject* pOther, bool isTrigger);
 
 	/// <summary>
 	/// コンポーネント追加
