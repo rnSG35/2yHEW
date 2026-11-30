@@ -1,0 +1,160 @@
+﻿#include "../../../Framework/Pch.h"
+#include "CollisionManager.h"
+
+#include "CBoxCollider.h"
+#include "../Transform/CTransform.h"
+#include "../../Object/GameObject.h"
+
+//#include <algorithm>
+//#include <unordered_map>
+#include <unordered_set>
+
+//---------------------------------------------------------
+//シングルトン取得
+//---------------------------------------------------------
+CollisionManager& CollisionManager::GetInstance()
+{
+	static CollisionManager instance;
+	return instance;
+}
+
+//---------------------------------------------------------
+//登録
+//---------------------------------------------------------
+void CollisionManager::Register(CBoxCollider* pCollider)
+{
+	m_colliders.push_back(pCollider);
+}
+
+void CollisionManager::UnRegister(CBoxCollider* pCollider)
+{
+	std::erase(m_colliders, pCollider);
+
+	//ほかの当たり判定が「前のフレームで当たっていた相手」として覚えていたら消す
+	for (CBoxCollider* pOther : m_colliders)
+	{
+		pOther->m_previousHits.erase(pCollider);
+	}
+}
+
+
+void CollisionManager::CheckCollisions()
+{
+	//今のフレームで当たっている相手
+	std::unordered_map<CBoxCollider*, std::unordered_set<CBoxCollider*>>currentHits;
+
+	//総当たり
+	for (size_t i = 0; i < m_colliders.size(); i++)
+	{
+		for (size_t j = i + i; j < m_colliders.size(); j++)
+		{
+			CBoxCollider* pColliderA = m_colliders[i];
+			CBoxCollider* pColliderB = m_colliders[j];
+
+			if (!pColliderA->IsActive() || !pColliderB->IsActive())
+			{
+				continue;
+			}
+			//同じオブジェクトについている当たり判定動詞は調べない
+			if (pColliderA->GetOwner() == pColliderB->GetOwner())
+			{
+				continue;
+			}
+
+			Float2 overlap;
+
+			if (!pColliderA->CheckOverlap(*pColliderB, overlap))
+			{
+				continue;
+			}
+
+			currentHits[pColliderA].insert(pColliderB);
+			currentHits[pColliderB].insert(pColliderA);
+
+			//どちらもトリガーでなければ押し戻す
+			if (!pColliderA->IsTrigger() && !pColliderB->IsTrigger())
+			{
+				PushOut(*pColliderA, *pColliderB, overlap);
+			}
+
+		}
+	}
+
+	//前のフレームと比べて、Enter・Stay・Exitを知らせる
+	std::vector<CBoxCollider*> colliders = m_colliders;
+	for (CBoxCollider* pCollider : colliders)
+	{
+		if (!pCollider->IsActive())
+		{
+			continue;
+		}
+		const std::unordered_set<CBoxCollider*>& nowHits = currentHits[pCollider];
+		std::unordered_set<CBoxCollider*>previousHits = pCollider->m_previousHits;
+
+		//今当たっている相手：前も当たっていればStay、いなければEnter
+		for (CBoxCollider* pOther : nowHits)
+		{
+			const eCollisionState state = previousHits.contains(pOther) ? eCollisionState::STAY : eCollisionState::ENTER;
+
+			//どちらか片方でもトリガーならOnTriggerを呼ぶ
+			const bool isTrigger = pCollider->IsTrigger() || pOther->IsTrigger();
+			pCollider->GetOwner()->NotifyCollisioin(state, pOther->GetOwner(), isTrigger);
+		}
+
+		//前に当たっていて、今は当たっていない相手:Exit
+		for (CBoxCollider* pOther : previousHits)
+		{
+			if (!nowHits.contains(pOther))
+			{
+				const bool isTrigger = pCollider->IsTrigger() || pOther->IsTrigger();
+				pCollider->GetOwner()->NotifyCollisioin(eCollisionState::EXIT, pOther->GetOwner(), isTrigger);
+			}
+		}
+
+		//次のフレームのために、今の相手を覚えておく
+		previousHits = nowHits;
+	}
+
+}
+
+//---------------------------------------------------------
+//押し戻し
+//---------------------------------------------------------
+void CollisionManager::PushOut(CBoxCollider& colliderA, CBoxCollider& colliderB, const Float2& overlap)
+{
+	//どちらも動かないものなら押し戻さない
+	if (colliderA.IsStatic() && colliderB.IsStatic())
+	{
+		return;
+	}
+	const Float2 centerA = colliderA.GetCollisionCenter();
+	const Float2 centerB = colliderB.GetCollisionCenter();
+
+	//重なりが小さい方の軸で押し戻す
+	Float3 pushB = FLOAT3_ZERO;
+
+	if (overlap.x < overlap.y)
+	{
+		pushB.x = (centerB.x >= centerA.x) ? overlap.x : -overlap.x;
+	}
+	else
+	{
+		pushB.y = (centerB.y >= centerA.y) ? overlap.y : -overlap.y;
+	}
+
+	//動かないものは動かさず、両方動く場合は半分ずつ動かす
+	if (colliderA.IsStatic())
+	{
+		colliderB.m_pTransform->Translate(pushB);
+	}
+	else if (colliderB.IsStatic())
+	{
+		colliderA.m_pTransform->Translate(pushB * -1.0f);
+	}
+	else
+	{
+		colliderB.m_pTransform->Translate(pushB * 0.5f);
+		colliderA.m_pTransform->Translate(pushB * -0.5f);
+	}
+
+}

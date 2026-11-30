@@ -6,6 +6,7 @@
 
 #include "../../Component/ShowObject/CShowObject.h"
 #include "../../Component/Transform/CTransform.h"
+#include "../../Component/H_Collision/CBoxCollider.h"
 
 #include "../../../Framework/DebugSystem/DebugLog.h"
 
@@ -48,6 +49,9 @@ bool SpriteObjectBase::Initialize()
 	{
 		m_size.y = static_cast<float>(m_texture->GetHeight());
 	}
+
+	//画像の大きさで決まったサイズを当たり判定にも反映
+	UpdateColliderSize();
 
 	OnInit();
 
@@ -145,6 +149,9 @@ void SpriteObjectBase::SetPosition(const Float2& position, float z)
 void SpriteObjectBase::SetSize(const Float2& size)
 {
 	m_size = size;
+
+	//サイズ変更があったら当たり判定も変える
+	UpdateColliderSize();
 }
 
 //---------------------------------------------------------
@@ -153,6 +160,9 @@ void SpriteObjectBase::SetSize(const Float2& size)
 void SpriteObjectBase::SetSize(float width, float height)
 {
 	m_size = Float2(width, height);
+
+	//サイズ変更があったら当たり判定も変える
+	UpdateColliderSize();
 }
 
 //---------------------------------------------------------
@@ -183,4 +193,15 @@ void SpriteObjectBase::SetColor(float red, float green, float blue, float alpha)
 void SpriteObjectBase::SetBlendMode(eSpriteBlendMode blendMode)
 {
 	m_blendMode = blendMode;
+}
+
+void SpriteObjectBase::UpdateColliderSize()
+{
+	//当たり判定がついていないオブジェクトでは何もしない
+	std::shared_ptr<CBoxCollider> collider = GetComponent<CBoxCollider>();
+	if (collider)
+	{
+		//サイズを変えたら、GetSize()で取り直して当たり判定も変える
+		collider->SetCollisionSize(GetSize());
+	}
 }

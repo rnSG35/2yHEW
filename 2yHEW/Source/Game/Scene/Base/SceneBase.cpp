@@ -1,7 +1,8 @@
 ﻿#include "SceneBase.h"
 
-#include "../../Component/Transform/CTransform.h"
 #include "../../../Framework/Renderer/SpriteRenderer.h"
+#include "../../Component/Transform/CTransform.h"
+#include "../../Component/H_Collision/CollisionManager.h"
 
 #include "../../../Framework/DebugSystem/DebugLog.h"
 
@@ -52,6 +53,9 @@ void SceneBase::UpdateGameObjects()
 	{
 		gameObject->Update();
 	}
+
+	//全員が動いた後に当たり判定をする
+	CollisionManager::GetInstance().CheckCollisions();
 }
 
 //---------------------------------------------------------

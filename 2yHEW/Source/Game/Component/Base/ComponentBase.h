@@ -35,6 +35,19 @@ public:
 	GameObject* GetOwner() const { return m_pOwner; }
 
 protected:
+
+	//当たり判定通知
+	//コンポーネントに知らせうrのは「当たったらダメージ」のような処理をコンポーネントにしておけば
+	//どのオブジェクトにもつけるだけで使いまわせるため
+	//pOther:当たった相手のGameObject
+	virtual void OnCollisionEnter(GameObject* pOther) {}
+	virtual void OnCollisionStay(GameObject* pOther) {}
+	virtual void OnCollisionExit(GameObject* pOther) {}
+	//どちらかがトリガーの場合はこちらが呼ばれる
+	virtual void OnTriggerEnter(GameObject* pOther) {}
+	virtual void OnTriggerStay(GameObject* pOther) {}
+	virtual void OnTriggerExit(GameObject* pOther) {}
+
 	//自分が付いているGameObject
 	//所有しているのはGameObject側なので、解放の責任を持たない普通のポインタ
 	//shared_ptrにすると、GameobjectとComponentがお互いを持ち合って解放されなくなるため使わない
