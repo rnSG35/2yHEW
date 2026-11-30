@@ -1,5 +1,4 @@
-﻿#include "../../../Framework/Pch.h"
-#include "CollisionManager.h"
+﻿#include "CollisionManager.h"
 
 #include "CBoxCollider.h"
 #include "../Transform/CTransform.h"
