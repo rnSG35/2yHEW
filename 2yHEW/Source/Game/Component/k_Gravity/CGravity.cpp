@@ -1,9 +1,9 @@
-﻿#include "Gravity.h"
+﻿#include "CGravity.h"
 
 //---------------------------------------------------------
 // コンストラクタ
 //---------------------------------------------------------
-Gravity::Gravity()
+CGravity::CGravity()
 {
 	//-----------------------------------------------------
 	// 初期状態ではワールド座標の下方向へ
@@ -16,7 +16,7 @@ Gravity::Gravity()
 //---------------------------------------------------------
 // 重力方向を変更
 //---------------------------------------------------------
-void Gravity::SetGravityDirection(
+void CGravity::SetGravityDirection(
 	eGravityDirection gravityDirection)
 {
 	//-----------------------------------------------------
@@ -28,7 +28,7 @@ void Gravity::SetGravityDirection(
 //---------------------------------------------------------
 // 現在の重力方向を取得
 //---------------------------------------------------------
-eGravityDirection Gravity::GetGravityDirection() const
+eGravityDirection CGravity::GetGravityDirection() const
 {
 	return m_gravityDirection;
 }
@@ -36,7 +36,7 @@ eGravityDirection Gravity::GetGravityDirection() const
 //---------------------------------------------------------
 // 重力の強さを設定
 //---------------------------------------------------------
-void Gravity::SetGravityPower(float gravityPower)
+void CGravity::SetGravityPower(float gravityPower)
 {
 	m_gravityPower = gravityPower;
 }
@@ -44,7 +44,7 @@ void Gravity::SetGravityPower(float gravityPower)
 //---------------------------------------------------------
 // 重力の強さを取得
 //---------------------------------------------------------
-float Gravity::GetGravityPower() const
+float CGravity::GetGravityPower() const
 {
 	return m_gravityPower;
 }
@@ -52,7 +52,7 @@ float Gravity::GetGravityPower() const
 //---------------------------------------------------------
 // 重力を速度へ加算
 //---------------------------------------------------------
-void Gravity::AddGravity(
+void CGravity::AddGravity(
 	Float2& velocity,
 	float deltaTime) const
 {

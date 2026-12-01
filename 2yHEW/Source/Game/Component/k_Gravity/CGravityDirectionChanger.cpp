@@ -1,4 +1,4 @@
-﻿#include "GravityDirectionChanger.h"
+﻿#include "CGravityDirectionChanger.h"
 
 //---------------------------------------------------------
 // このオブジェクトが変更する重力方向を設定
@@ -22,7 +22,7 @@ GravityDirectionChanger::GetGravityDirection() const
 // 重力方向を変更
 //---------------------------------------------------------
 void GravityDirectionChanger::ChangeGravity(
-	Gravity& gravity) const
+	CGravity& gravity) const
 {
 	//-----------------------------------------------------
 	// このオブジェクトが保持している方向を

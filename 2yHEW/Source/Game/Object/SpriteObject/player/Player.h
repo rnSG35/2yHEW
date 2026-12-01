@@ -1,6 +1,6 @@
 ﻿#pragma once
 #include "../SpriteObjectBase.h"
-#include "../../../Component/k_Gravity/Gravity.h"
+#include "../../../Component/k_Gravity/CGravity.h"
 
 
 class CTransform;
@@ -25,7 +25,7 @@ private:
 
 	//重力関係
 	// プレイヤーにかかる重力を管理
-	Gravity m_gravity;
+	CGravity m_gravity;
 
 	// 重力によって蓄積される速度
 	float m_gravityVelocity = 0.0f;

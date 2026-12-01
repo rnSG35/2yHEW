@@ -1,6 +1,6 @@
 ﻿#pragma once
 
-#include "Gravity.h"
+#include "CGravity.h"
 #include "../../../Framework/Camera/Camera.h"
 
 //---------------------------------------------------------
@@ -34,7 +34,7 @@ public:
 	/// <summary>
 	/// 引数で受け取ったGravityの方向を変更する
 	/// </summary>
-	void ChangeGravity(Gravity& gravity) const;
+	void ChangeGravity(CGravity& gravity) const;
 
 
 private:
