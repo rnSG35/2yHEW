@@ -76,6 +76,9 @@ public:
 		Float2& velocity,
 		float deltaTime) const;
 
+	//衝突判定用
+	Float2 GetGravityVector() const;  
+
 private:
 
 	//---------------------------------------------------------

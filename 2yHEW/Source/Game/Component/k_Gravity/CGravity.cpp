@@ -1,4 +1,5 @@
 ﻿#include "CGravity.h"
+//#include "CGravityDirectionChanger.h"
 
 //---------------------------------------------------------
 // コンストラクタ
@@ -106,5 +107,34 @@ void CGravity::AddGravity(
 		// 不正な値の場合は何もしない
 		//-------------------------------------------------
 		break;
+	}
+}
+
+
+Float2 CGravity::GetGravityVector() const
+{
+// 現在設定されている重力方向をワールド座標基準のベクトルに変換する
+
+	switch (m_gravityDirection)
+	{
+	case eGravityDirection::UP:
+		return Float2(0.0f, 1.0f);
+
+	case eGravityDirection::DOWN:
+		return Float2(0.0f, -1.0f);
+
+	case eGravityDirection::LEFT:
+		return Float2(-1.0f, 0.0f);
+
+	case eGravityDirection::RIGHT:
+		return Float2(1.0f, 0.0f);
+
+	default:
+
+		//-------------------------------------------------
+		// 想定外の値の場合は、
+		// 初期状態と同じDOWNを返す
+		//-------------------------------------------------
+		return Float2(0.0f, -1.0f);
 	}
 }
