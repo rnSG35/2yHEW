@@ -72,3 +72,10 @@ HRESULTの結果を保存する変数は「hr」ではなく、「○○(実行�
 例：
 HRESULT createResult
 HRESULT loadResult
+
+
+コンポーネント(オブジェクトにつける一つの機能)を作る際には、
+ComponentBaseクラスをpublic継承して作ること
+
+画像オブジェクトを追加する際には、
+SpriteObjectBaseクラスをpublic継承して作ること
