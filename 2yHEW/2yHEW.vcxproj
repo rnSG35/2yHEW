@@ -140,6 +140,7 @@
     </Link>
   </ItemDefinitionGroup>
   <ItemGroup>
+    <ClCompile Include="Source\Game\Component\H_Rigidbody\CRigidBody.cpp" />
     <ClCompile Include="Source\Game\Object\SpriteObject\Ground\Ground.cpp" />
     <ClCompile Include="Source\Framework\Camera\Camera.cpp" />
     <ClCompile Include="Source\Game\Component\H_Collision\CBoxCollider.cpp" />
@@ -177,6 +178,7 @@
     <ClCompile Include="Source\Game\Scene\Title\TitleScene.cpp" />
   </ItemGroup>
   <ItemGroup>
+    <ClInclude Include="Source\Game\Component\H_Rigidbody\CRigidBody.h" />
     <ClInclude Include="Source\Game\Object\SpriteObject\Ground\Ground.h" />
     <ClInclude Include="Source\Framework\Camera\Camera.h" />
     <ClInclude Include="Source\Framework\Math\MathTypes.h" />
