@@ -36,6 +36,7 @@ struct Float2 : public DirectX::XMFLOAT2
 	Float2 operator-(const Float2& v) const { return { x - v.x, y - v.y }; }
 	Float2 operator*(float s) const { return { x * s, y * s }; }
 	Float2& operator+=(const Float2& v) { x += v.x; y += v.y; return *this; }
+	Float2& operator-=(const Float2& v) { x -= v.x; y -= v.y; return *this; }
 
 	/// <summary>
 	/// 長さを取得する
@@ -69,6 +70,7 @@ struct Float3 : public DirectX::XMFLOAT3
 	Float3 operator-(const Float3& v) const { return { x - v.x, y - v.y, z - v.z }; }
 	Float3 operator*(float s) const { return { x * s, y * s, z * s }; }
 	Float3& operator+=(const Float3& v) { x += v.x; y += v.y; z += v.z; return *this; }
+	Float3& operator-=(const Float3& v) { x -= v.x; y -= v.y; z -= v.z; return *this; }
 };
 
 //---------------------------------------------------------
