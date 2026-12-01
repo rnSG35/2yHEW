@@ -2,11 +2,27 @@
 
 #include "CBoxCollider.h"
 #include "../Transform/CTransform.h"
+#include "../H_Rigidbody/CRigidBody.h"
 #include "../../Object/GameObject.h"
 
 //#include <algorithm>
 //#include <unordered_map>
 #include <unordered_set>
+
+namespace
+{
+	//押し戻したことを、そのオブジェクトのCRigidbodyに知らせる
+	//CRigidbogyが付いていないものでは何もしない
+	void NotifyPushOut(CBoxCollider& collider, const Float2& pushDirection)
+	{
+		std::shared_ptr<CRigidBody> rigidbody = collider.GetOwner()->GetComponent<CRigidBody>();
+		if (rigidbody)
+		{
+			rigidbody->OnPushOut(pushDirection);
+		}
+	}
+}
+
 
 //---------------------------------------------------------
 //シングルトン取得
@@ -141,19 +157,42 @@ void CollisionManager::PushOut(CBoxCollider& colliderA, CBoxCollider& colliderB,
 		pushB.y = (centerB.y >= centerA.y) ? overlap.y : -overlap.y;
 	}
 
+	////動かないものは動かさず、両方動く場合は半分ずつ動かす
+	//if (colliderA.IsStatic())
+	//{
+	//	colliderB.m_pTransform->Translate(pushB);
+	//}
+	//else if (colliderB.IsStatic())
+	//{
+	//	colliderA.m_pTransform->Translate(pushB * -1.0f);
+	//}
+	//else
+	//{
+	//	colliderB.m_pTransform->Translate(pushB * 0.5f);
+	//	colliderA.m_pTransform->Translate(pushB * -0.5f);
+	//}
+
+		//Bが押される向き(長さ1)。Aはその反対の向きに押される
+	const Float2 pushDirectionB = Float2(pushB.x, pushB.y).Normalized();
+	const Float2 pushDirectionA = pushDirectionB * -1.0f;
+
 	//動かないものは動かさず、両方動く場合は半分ずつ動かす
+	//動かした方にだけ「押し戻された向き」を知らせる
 	if (colliderA.IsStatic())
 	{
 		colliderB.m_pTransform->Translate(pushB);
+		NotifyPushOut(colliderB, pushDirectionB);
 	}
 	else if (colliderB.IsStatic())
 	{
 		colliderA.m_pTransform->Translate(pushB * -1.0f);
+		NotifyPushOut(colliderA, pushDirectionA);
 	}
 	else
 	{
 		colliderB.m_pTransform->Translate(pushB * 0.5f);
 		colliderA.m_pTransform->Translate(pushB * -0.5f);
+		NotifyPushOut(colliderB, pushDirectionB);
+		NotifyPushOut(colliderA, pushDirectionA);
 	}
-
 }
