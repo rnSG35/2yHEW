@@ -112,6 +112,7 @@ void Player::OnDraw()
 
 void Player::OnUnInit()
 {
+	m_pRigidbody = nullptr;
 	m_pPlayerTransform = nullptr;
 }
 

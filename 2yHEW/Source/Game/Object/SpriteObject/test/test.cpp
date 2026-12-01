@@ -64,6 +64,10 @@ void Test::OnUpdate()
 		}
 	}
 
+}
+
+void Test::OnDraw()
+{
 #ifdef _DEBUG	//デバッグ用画面
 	ImGui::Begin("GameScene Debug");
 
@@ -83,11 +87,6 @@ void Test::OnUpdate()
 
 	ImGui::End();
 #endif
-
-}
-
-void Test::OnDraw()
-{
 
 }
 
