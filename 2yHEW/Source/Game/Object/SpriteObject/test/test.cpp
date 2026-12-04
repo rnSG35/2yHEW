@@ -60,11 +60,6 @@ void Test::OnUpdate()
 			GetTransform().Rotate(Float3(0.0f, 0.0f, 2.0f));
 		
 	}
-
-}
-
-void Test::OnDraw()
-{
 #ifdef _DEBUG	//デバッグ用画面
 	ImGui::Begin("GameScene Debug");
 
@@ -84,6 +79,11 @@ void Test::OnDraw()
 
 	ImGui::End();
 #endif
+}
+
+void Test::OnDraw()
+{
+
 
 }
 
