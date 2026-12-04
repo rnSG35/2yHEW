@@ -2,6 +2,7 @@
 
 #include "../../../Framework/Input/input.h"
 #include "../../Object/Transform/Transform.h"
+#include "../../Component/H_Collision/CollisionManager.h"
 
 #include "../../Object/SpriteObject/test/test.h"
 #include "../../Object/SpriteObject/player/Player.h"
@@ -45,6 +46,12 @@ void GameScene::Update()
 	if (m_input.GetKeyTrigger(VK_O))
 	{
 		ChangeScene(TITLE);
+	}
+	//F1キーで、すべての当たり判定の表示を切り替える(確認用)
+	if (m_input.GetKeyTrigger(VK_F1))
+	{
+		CollisionManager& collisionManager = CollisionManager::GetInstance();
+		collisionManager.SetAllDebugDraw(!collisionManager.IsAllDebugDraw());
 	}
 }
 

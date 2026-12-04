@@ -89,6 +89,9 @@ void SceneBase::DrawGameObjects()
 		pGameObject->Draw();
 	}
 
+	//当たり判定の枠を作る
+	CollisionManager::GetInstance().DrawDebug();
+
 	DebugLineRenderer::GetInstance().Render(m_camera.GetViewProjectionMatrix());
 
 }

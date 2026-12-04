@@ -62,6 +62,23 @@ public:
     /// <returns>bool型の動くかどうか判定</returns>
     bool IsStatic() const { return m_isStatic; }
 
+    /// <summary>
+    /// 当たり判定の枠を表示するかどうかを設定する
+    /// </summary>
+    /// <param name="isDebugDraw">bool型の表示するか否か、trueなら枠を描く</param>
+    void SetDebugDraw(bool isDebugDraw) { m_isDebugDraw = isDebugDraw; }
+
+    /// <summary>
+    /// 当たり判定の枠を表示するかどうかを取得
+    /// </summary>
+    /// <returns>bool型の表示するかどうかを判定する変数</returns>
+    bool IsDebugDraw() const { return m_isDebugDraw; }
+
+    /// <summary>
+    /// 当たり判定の枠を描く
+    /// </summary>
+    void DrawDebug() const;
+
 private:
     //判定・押し戻し・通知はCollisionManagerが行うので、非公開の部分を触れるようにする
     friend class CollisionManager;
@@ -100,4 +117,7 @@ private:
     //相手複数いても見分けられるように、相手ごとに覚える
     std::unordered_set<CBoxCollider*> m_previousHits;
 
+    //当たり判定の枠を表示するか否か
+    //作ったときの値は、CollisionManager::Register()で「すべて表示」の状態に合わせて上書きされる
+    bool m_isDebugDraw = false;
 };

@@ -4,6 +4,18 @@
 #include "../../Object/Transform/Transform.h"
 #include "../..//Object/GameObject.h"
 #include "../../../Framework/DebugSystem/DebugLog.h"
+#include "../../../Framework/DebugSystem/DebugLineRenderer.h"
+
+namespace
+{
+	//当たり判定の枠の色、状態ごとに色を変えて、画面をみただけでわかるようにする
+
+	const Float4 DEBUG_COLOR_NORMAL = Float4(0.0f, 1.0f, 0.0f, 1.0f);   //緑　通常
+	const Float4 DEBUG_COLOR_TRIGGER = Float4(1.0f, 1.0f, 0.0f, 1.0f);  //黄　トリガー
+	const Float4 DEBUG_COLOR_HIT = Float4(1.0f, 0.0f, 0.0f, 1.0f);      //赤　当たっている
+	const Float4 DEBUG_COLOR_DISABLED = Float4(0.5f, 0.5f, 0.5f, 1.0f); //灰　無効
+
+}
 
 //---------------------------------------------------------
 //デストラクタ
@@ -25,6 +37,23 @@ void CBoxCollider::Initialize()
 	m_collisionSize = m_pOwner->GetSize();
 
 	CollisionManager::GetInstance().Register(this);
+}
+
+void CBoxCollider::DrawDebug() const
+{
+	//表示オフ、持ち主がいないときは描かない
+	if (!m_isDebugDraw || m_pOwner == nullptr)	return;
+
+	//状態に合わせて色を選ぶ
+	//無効->当たっている->トリガー->通常
+	Float4 color = DEBUG_COLOR_NORMAL;
+
+	if (!IsEnabled())					color = DEBUG_COLOR_DISABLED;
+	else if (!m_previousHits.empty())	color = DEBUG_COLOR_HIT;
+	else if (m_isTrigger)				color = DEBUG_COLOR_TRIGGER;
+
+	//当たり判定の中心と大きさで枠を作る
+	DebugLineRenderer::GetInstance().AddRect(GetCollisionCenter(), m_collisionSize, color);
 }
 
 //---------------------------------------------------------

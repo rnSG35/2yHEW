@@ -28,6 +28,29 @@ public:
 	/// </summary>
 	void CheckCollisions();
 
+	/// <summary>
+	/// 全ての当たり判定の枠を、表示する・しないにまとめて切り替える
+	/// </summary>
+	/// <param name="isDebugDraw">bool型、trueなら全て表示</param>
+	void SetAllDebugDraw(bool isDebugDraw);
+
+	/// <summary>
+	/// 全ての当たり判定の枠が表示されているか
+	/// </summary>
+	/// <returns>全てがオンならtrue</returns>
+	bool IsAllDebugDraw() const;
+
+	/// <summary>
+	/// 表示がオンの当たり判定の枠をまとめて作る
+	/// </summary>
+	void DrawDebug() const;
+
+	/// <summary>
+	/// 登録されている当たり判定の一覧を取得
+	/// </summary>
+	/// <returns>vector、中身はCBoxColliderのポインタ</returns>
+	const std::vector<CBoxCollider*>& GetColliders() const { return m_colliders; }
+
 private:
 	CollisionManager() = default;
 	~CollisionManager() = default;
@@ -43,6 +66,9 @@ private:
 	void PushOut(CBoxCollider& colliderA, CBoxCollider& colliderB, const Float2& overlap);
 
 	std::vector<CBoxCollider*>m_colliders;
+
+	//「すべて表示」の設定値
+	bool m_isDebugDrawDefault = false;
 
 
 };

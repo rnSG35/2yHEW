@@ -37,6 +37,8 @@ CollisionManager& CollisionManager::GetInstance()
 //---------------------------------------------------------
 void CollisionManager::Register(CBoxCollider* pCollider)
 {
+	//「すべて表示」の設定に合わせて、表示の初期値を決める
+	pCollider->SetDebugDraw(m_isDebugDrawDefault);
 	m_colliders.push_back(pCollider);
 }
 
@@ -129,6 +131,49 @@ void CollisionManager::CheckCollisions()
 		previousHits = nowHits;
 	}
 
+}
+
+//---------------------------------------------------------
+//全ての当たり判定の表示をまとめて切り替える
+//---------------------------------------------------------
+void CollisionManager::SetAllDebugDraw(bool isDebugDraw)
+{
+	//この後に作られる当たり判定の初期値も変える
+	m_isDebugDrawDefault = isDebugDraw;
+
+	for (CBoxCollider* pCollider : m_colliders)
+	{
+		pCollider->SetDebugDraw(isDebugDraw);
+	}
+
+}
+
+//---------------------------------------------------------
+//全ての当たり判定が表示されているか
+//---------------------------------------------------------
+bool CollisionManager::IsAllDebugDraw() const
+{
+	//1つもないときは、全員を調べられないので設定値を返す
+	if (m_colliders.empty()) { return m_isDebugDrawDefault; }
+
+	//1つでもオフがあれば「すべて」ではない
+	for (const CBoxCollider* pCollider : m_colliders)
+	{
+		if (!pCollider->IsDebugDraw())	return false;
+	}
+	return true;
+}
+
+//---------------------------------------------------------
+//当たり判定の枠をまとめて作る
+//---------------------------------------------------------
+void CollisionManager::DrawDebug() const
+{
+	//表示する・しないは、それぞれのDrawDebug()の中で判断する
+	for (const CBoxCollider* pCollider : m_colliders)
+	{
+		pCollider->DrawDebug();
+	}
 }
 
 //---------------------------------------------------------
