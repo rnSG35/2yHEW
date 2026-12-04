@@ -1,13 +1,11 @@
 ﻿#include "GameScene.h"
 
 #include "../../../Framework/Input/input.h"
+#include "../../Object/Transform/Transform.h"
 
 #include "../../Object/SpriteObject/test/test.h"
 #include "../../Object/SpriteObject/player/Player.h"
 #include "../../Object/SpriteObject/Ground/Ground.h"
-
-#include "../../Object/Transform/Transform.h"
-
 
 //---------------------------------------------------------
 //初期化
