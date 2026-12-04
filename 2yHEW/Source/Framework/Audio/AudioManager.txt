@@ -10,21 +10,6 @@ AudioManagerクラスのPARAM配列に上記の列挙型に対応するサウン
 
 
 
-HRESULT Init()
-	オーディオシステムの初期化を行う関数
-		内部ではCOM初期化、XAudio2生成、MasteringVoice生成、wavファイル読み込み、SourceVoice生成。
-	ゲーム開始時に１度だけ呼び出す。
-	成功したらS_OK、失敗したらエラーコードを返す。
-
-
-
-void UnInit()
-	オーディオシステムの解放処理を行う関数
-		内部ではSouceVoice解放、wavデータ解放、MasteringVoice解放、XAudio2解放、COM終了
-	ゲーム終了時に１度だけ
-
-
-
 void Play(①)
 	①列挙型　SOUND_LABELで作成した変数名
 	指定した音声を再生
@@ -44,9 +29,3 @@ void Resume(①)
 
 void SetMasterVolume(①)
 	①float型　 1.0fを通常音量とした音量設定用の変数
-	0.0f=無音	2.0f=2倍
-
-
-
-HRESULT FindChunk
-HRESULT ReadChunkData	これらはInit()内部でのみ使用するので基本ノータッチ
