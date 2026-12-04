@@ -7,6 +7,7 @@
 #include "../Scene/Game/GameScene.h"
 
 #include "../../Framework/DebugSystem/DebugLog.h"
+#include "../../Framework/DebugSystem/DebugLineRenderer.h"
 
 //---------------------------------------------------------
 //初期化
@@ -28,6 +29,13 @@ bool GameManager::Init()
 	//最初のシーン
 	if (!ChangeScene(TITLE))
 	{
+		return false;
+	}
+
+	//デバッグ用の線を描く仕組みを初期化(Releaseでは何もしない)
+	if (!DebugLineRenderer::GetInstance().Initialize())
+	{
+		DebugLogWrite("DebugLineRenderer初期化失敗 / Failed to initialize DebugLineRenderer");
 		return false;
 	}
 
@@ -88,6 +96,9 @@ void GameManager::Exit()
 
 	// TextureManagerが管理するTextureを解放する
 	TextureManager::GetInstance().ClearTexture();
+
+
+	DebugLineRenderer::GetInstance().UnInitialize();
 
 	// SpriteRendererが持つDirectXリソースを解放する
 	SpriteRenderer::GetInstance().UnInitialize();

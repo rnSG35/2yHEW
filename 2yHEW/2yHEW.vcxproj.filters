@@ -87,7 +87,7 @@
     <ClCompile Include="Source\Framework\Application\FpsManager.cpp">
       <Filter>ソース ファイル</Filter>
     </ClCompile>
-    <ClCompile Include="Source\Framework\DebugSystem\ImGuiManager.cpp">
+    <ClCompile Include="Source\Framework\Gui\ImGuiManager.cpp">
       <Filter>ソース ファイル</Filter>
     </ClCompile>
     <ClCompile Include="Source\Game\Object\Transform\Transform.cpp">
@@ -109,6 +109,12 @@
       <Filter>ソース ファイル</Filter>
     </ClCompile>
     <ClCompile Include="Source\Game\Component\H_RigidBody\CRigidBody.cpp">
+      <Filter>ソース ファイル</Filter>
+    </ClCompile>
+    <ClCompile Include="Source\Framework\Loader\ShaderLoader.cpp">
+      <Filter>ソース ファイル</Filter>
+    </ClCompile>
+    <ClCompile Include="Source\Framework\DebugSystem\DebugLineRenderer.cpp">
       <Filter>ソース ファイル</Filter>
     </ClCompile>
   </ItemGroup>
@@ -182,7 +188,7 @@
     <ClInclude Include="Source\Framework\Application\FpsManager.h">
       <Filter>ヘッダー ファイル</Filter>
     </ClInclude>
-    <ClInclude Include="Source\Framework\DebugSystem\ImGuiManager.h">
+    <ClInclude Include="Source\Framework\Gui\ImGuiManager.h">
       <Filter>ヘッダー ファイル</Filter>
     </ClInclude>
     <ClInclude Include="Source\Game\Object\Transform\Transform.h">
@@ -209,9 +215,17 @@
     <ClInclude Include="Source\Game\Component\H_RigidBody\CRigidBody.h">
       <Filter>ヘッダー ファイル</Filter>
     </ClInclude>
+    <ClInclude Include="Source\Framework\Loader\ShaderLoader.h">
+      <Filter>ヘッダー ファイル</Filter>
+    </ClInclude>
+    <ClInclude Include="Source\Framework\DebugSystem\DebugLineRenderer.h">
+      <Filter>ヘッダー ファイル</Filter>
+    </ClInclude>
   </ItemGroup>
   <ItemGroup>
     <FxCompile Include="Source\Shader\SpritePixelShader.hlsl" />
     <FxCompile Include="Source\Shader\SpriteVertexShader.hlsl" />
+    <FxCompile Include="Source\Shader\DebugLinePixelShader.hlsl" />
+    <FxCompile Include="Source\Shader\DebugLineVertexShader.hlsl" />
   </ItemGroup>
 </Project>

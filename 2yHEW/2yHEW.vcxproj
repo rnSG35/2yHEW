@@ -140,6 +140,8 @@
     </Link>
   </ItemDefinitionGroup>
   <ItemGroup>
+    <ClCompile Include="Source\Framework\DebugSystem\DebugLineRenderer.cpp" />
+    <ClCompile Include="Source\Framework\Loader\ShaderLoader.cpp" />
     <ClCompile Include="Source\Game\Component\H_RigidBody\CRigidBody.cpp" />
     <ClCompile Include="Source\Game\Object\SpriteObject\Ground\Ground.cpp" />
     <ClCompile Include="Source\Framework\Camera\Camera.cpp" />
@@ -147,7 +149,7 @@
     <ClCompile Include="Source\Game\Component\H_Collision\CollisionManager.cpp" />
     <ClCompile Include="Source\Game\Component\k_Gravity\CGravity.cpp" />
     <ClCompile Include="Source\Game\Object\Transform\Transform.cpp" />
-    <ClCompile Include="Source\Framework\DebugSystem\ImGuiManager.cpp" />
+    <ClCompile Include="Source\Framework\Gui\ImGuiManager.cpp" />
     <ClCompile Include="Source\Framework\Application\FpsManager.cpp" />
     <ClCompile Include="Source\Framework\Pch.cpp">
       <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">Create</PrecompiledHeader>
@@ -177,6 +179,8 @@
     <ClCompile Include="Source\Game\Scene\Title\TitleScene.cpp" />
   </ItemGroup>
   <ItemGroup>
+    <ClInclude Include="Source\Framework\DebugSystem\DebugLineRenderer.h" />
+    <ClInclude Include="Source\Framework\Loader\ShaderLoader.h" />
     <ClInclude Include="Source\Game\Component\H_RigidBody\CRigidBody.h" />
     <ClInclude Include="Source\Game\Object\SpriteObject\Ground\Ground.h" />
     <ClInclude Include="Source\Framework\Camera\Camera.h" />
@@ -185,7 +189,7 @@
     <ClInclude Include="Source\Game\Component\H_Collision\CollisionManager.h" />
     <ClInclude Include="Source\Game\Component\k_Gravity\CGravity.h" />
     <ClInclude Include="Source\Game\Object\Transform\Transform.h" />
-    <ClInclude Include="Source\Framework\DebugSystem\ImGuiManager.h" />
+    <ClInclude Include="Source\Framework\Gui\ImGuiManager.h" />
     <ClInclude Include="Source\Framework\Application\FpsManager.h" />
     <ClInclude Include="Source\Framework\Pch.h" />
     <ClInclude Include="Source\Game\Scene\Game\GameScene.h" />
@@ -211,19 +215,34 @@
     <ClInclude Include="Source\Game\Scene\Title\TitleScene.h" />
   </ItemGroup>
   <ItemGroup>
+    <FxCompile Include="Source\Shader\DebugLinePixelShader.hlsl">
+      <ShaderModel Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">5.0</ShaderModel>
+      <ShaderType Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">Pixel</ShaderType>
+      <ObjectFileOutput Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">$(OutDir)Source\Shader\%(Filename).cso</ObjectFileOutput>
+    </FxCompile>
+    <FxCompile Include="Source\Shader\DebugLineVertexShader.hlsl">
+      <ShaderType Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">Vertex</ShaderType>
+      <ShaderType Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">Vertex</ShaderType>
+      <ShaderType Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">Vertex</ShaderType>
+      <ShaderType Condition="'$(Configuration)|$(Platform)'=='Release|x64'">Vertex</ShaderType>
+      <ShaderModel Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">5.0</ShaderModel>
+      <ObjectFileOutput Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">$(OutDir)Source\Shader\%(Filename).cso</ObjectFileOutput>
+    </FxCompile>
     <FxCompile Include="Source\Shader\SpritePixelShader.hlsl">
       <ShaderType Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">Pixel</ShaderType>
       <ShaderType Condition="'$(Configuration)|$(Platform)'=='Release|x64'">Pixel</ShaderType>
       <ObjectFileOutput Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">$(OutDir)/Source/Shader/%(Filename).cso</ObjectFileOutput>
       <ObjectFileOutput Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">$(OutDir)/Source/Shader/%(Filename).cso</ObjectFileOutput>
       <ShaderType Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">Pixel</ShaderType>
+      <ShaderModel Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">5.0</ShaderModel>
     </FxCompile>
     <FxCompile Include="Source\Shader\SpriteVertexShader.hlsl">
       <ShaderType Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">Vertex</ShaderType>
       <ShaderType Condition="'$(Configuration)|$(Platform)'=='Release|x64'">Vertex</ShaderType>
       <ObjectFileOutput Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">$(OutDir)/Source/Shader/%(Filename).cso</ObjectFileOutput>
-      <ObjectFileOutput Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">$(OutDir)/Source/Shader/%(Filename).cso</ObjectFileOutput>
+      <ObjectFileOutput Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">$(OutDir)Source/Shader/%(Filename).cso</ObjectFileOutput>
       <ShaderType Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">Vertex</ShaderType>
+      <ShaderModel Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">5.0</ShaderModel>
     </FxCompile>
   </ItemGroup>
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />

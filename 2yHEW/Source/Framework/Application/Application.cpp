@@ -4,7 +4,7 @@
 #include "../../Game/Core/GameManager.h"
 
 #include "../DebugSystem/DebugLog.h"
-#include "../DebugSystem/ImGuiManager.h"
+#include "../Gui/ImGuiManager.h"
 
 //---------------------------------------------------------
 //アプリケーション初期化

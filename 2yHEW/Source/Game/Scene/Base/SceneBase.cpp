@@ -4,6 +4,7 @@
 #include "../../Object/Transform/Transform.h"
 #include "../../Component/H_Collision/CollisionManager.h"
 
+#include "../../../Framework/DebugSystem/DebugLineRenderer.h"
 #include "../../../Framework/DebugSystem/DebugLog.h"
 
 namespace
@@ -87,6 +88,8 @@ void SceneBase::DrawGameObjects()
 	{
 		pGameObject->Draw();
 	}
+
+	DebugLineRenderer::GetInstance().Render(m_camera.GetViewProjectionMatrix());
 
 }
 

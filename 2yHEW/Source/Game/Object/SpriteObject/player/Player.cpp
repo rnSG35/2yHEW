@@ -7,6 +7,7 @@
 #include "../../../Component/H_RigidBody/CRigidBody.h"
 //#include "../../../../Framework/Math/MathTypes.h"
 
+#include "../../../../Framework/DebugSystem/DebugLineRenderer.h"
 #include "../../../../Framework/DebugSystem/DebugLog.h"
 #ifdef _DEBUG
 #include "../../../../../thirdParty/imgui/include/imgui.h"
@@ -74,6 +75,15 @@ void Player::OnUpdate()
 			}
 		}
 	}
+	DebugLineRenderer& debugLine = DebugLineRenderer::GetInstance();
+
+	//原点に座標軸を描く(X:赤で右へ、Y:緑で上へ伸びれば座標の向きが正しい)
+	debugLine.AddLine(FLOAT2_ZERO, Float2(200.0f, 0.0f), Float4(1.0f, 0.0f, 0.0f, 1.0f));
+	debugLine.AddLine(FLOAT2_ZERO, Float2(0.0f, 200.0f), Float4(0.0f, 1.0f, 0.0f, 1.0f));
+
+	//プレイヤーの画像の大きさで枠を描く(水色)
+	const Float3& position = GetTransform().GetPosition();
+	debugLine.AddRect(Float2(position.x, position.y), GetSize(), Float4(0.0f, 1.0f, 1.0f, 1.0f));
 }
 
 void Player::OnDraw()

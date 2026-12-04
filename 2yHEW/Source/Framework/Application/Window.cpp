@@ -1,5 +1,5 @@
 ﻿#include "Window.h"
-#include "../DebugSystem/ImGuiManager.h"
+#include "../Gui/ImGuiManager.h"
 
 //---------------------------------------------------------
 //ウィンドウ生成

@@ -2,8 +2,11 @@
 
 #include "../Graphics/Graphics.h"
 #include "../Texture/Texture.h"
+#include "../DebugSystem/DebugLineRenderer.h"
+
 #include "../DebugSystem/DebugLog.h"
 
+#include <numbers>
 #include <d3dcompiler.h>
 #pragma comment(lib, "d3dcompiler.lib")
 
@@ -98,6 +101,13 @@ bool SpriteRenderer::Initialize(UINT screenWidth, UINT screenHeight)
 	if (!CreateDepthStencilState())
 	{
 		DebugLogWrite("SpriteRendererのDepthStencilState作成失敗 / Failed to create a DepthStencilState for SpriteRenderer");
+		return false;
+	}
+	
+	//デバッグ用の線を描く仕組みを初期化(Releaseでは何もしない)
+	if (!DebugLineRenderer::GetInstance().Initialize())
+	{
+		DebugLogWrite("DebugLineRenderer初期化失敗 / Failed to initialize DebugLineRenderer");
 		return false;
 	}
 
