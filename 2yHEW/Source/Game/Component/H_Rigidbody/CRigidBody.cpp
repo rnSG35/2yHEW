@@ -1,5 +1,5 @@
 ﻿#include "CRigidBody.h"
-#include "../Transform/CTransform.h"
+#include "../../Object/Transform/Transform.h"
 #include "../../Object/GameObject.h"
 
 #include "../../../Framework/DebugSystem/DebugLog.h"
@@ -14,19 +14,19 @@ namespace
 	}
 }
 
-//---------------------------------------------------------
-//初期化
-//---------------------------------------------------------
-void CRigidBody::Initialize()
-{
-	if (m_pOwner == nullptr) { return; }
-
-	m_pTransform = m_pOwner->GetComponent<CTransform>().get();
-	if (m_pTransform == nullptr)
-	{
-		DebugLogWrite("CRigidbodyを付けたオブジェクトにCTransformがない / CTransform not found");
-	}
-}
+////---------------------------------------------------------
+////初期化
+////---------------------------------------------------------
+//void CRigidBody::Initialize()
+//{
+//	if (m_pOwner == nullptr) { return; }
+//
+//	m_pTransform = m_pOwner->GetComponent<CTransform>().get();
+//	if (m_pTransform == nullptr)
+//	{
+//		DebugLogWrite("CRigidbodyを付けたオブジェクトにCTransformがない / CTransform not found");
+//	}
+//}
 
 //---------------------------------------------------------
 //更新
@@ -37,8 +37,6 @@ void CRigidBody::Update()
 	//当たり判定はUpdate()のあとに行われるので、1つ前の結果を使えば、OnUpdate()の中でIsGrounded()を正しく使える
 	m_isGrounded = m_hasGroundContact;
 	m_hasGroundContact = false;
-
-	if (m_pTransform == nullptr) { return; }
 
 	if (m_useGravity)
 	{
@@ -57,7 +55,7 @@ void CRigidBody::Update()
 		}
 	}
 	//速さの分だけ動かす(当たり判定はこの後にCollisionManagerが行う)
-	m_pTransform->Translate({ m_velocity.x,m_velocity.y,0.0f });
+	GetTransform().Translate({ m_velocity.x,m_velocity.y,0.0f });
 }
 
 //---------------------------------------------------------

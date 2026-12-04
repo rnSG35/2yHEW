@@ -146,7 +146,7 @@
     <ClCompile Include="Source\Game\Component\H_Collision\CBoxCollider.cpp" />
     <ClCompile Include="Source\Game\Component\H_Collision\CollisionManager.cpp" />
     <ClCompile Include="Source\Game\Component\k_Gravity\CGravity.cpp" />
-    <ClCompile Include="Source\Game\Component\Transform\CTransform.cpp" />
+    <ClCompile Include="Source\Game\Object\Transform\Transform.cpp" />
     <ClCompile Include="Source\Framework\DebugSystem\ImGuiManager.cpp" />
     <ClCompile Include="Source\Framework\Application\FpsManager.cpp" />
     <ClCompile Include="Source\Framework\Pch.cpp">
@@ -184,7 +184,7 @@
     <ClInclude Include="Source\Game\Component\H_Collision\CBoxCollider.h" />
     <ClInclude Include="Source\Game\Component\H_Collision\CollisionManager.h" />
     <ClInclude Include="Source\Game\Component\k_Gravity\CGravity.h" />
-    <ClInclude Include="Source\Game\Component\Transform\CTransform.h" />
+    <ClInclude Include="Source\Game\Object\Transform\Transform.h" />
     <ClInclude Include="Source\Framework\DebugSystem\ImGuiManager.h" />
     <ClInclude Include="Source\Framework\Application\FpsManager.h" />
     <ClInclude Include="Source\Framework\Pch.h" />

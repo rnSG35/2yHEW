@@ -1,25 +1,23 @@
 ﻿#pragma once
-#include "../Base/ComponentBase.h"
+#include "../../../Framework/Math/MathTypes.h"
 
-//#include "../../../Framework/Math/MathTypes.h"
 //#include "../../../../thirdParty/directxtk/include/SimpleMath.h"
 
 //位置を管理するコンポーネント、UnityのTransform
-class CTransform :
-	public ComponentBase
+class Transform
 {
 public:
 	/// <summary>
 	/// Float3を使った位置の設定
 	/// </summary>
-	/// <param name="position">x:(右がプラス) y:(上がプラス) z:(小さいほど手前)</param>
+	/// <param name="position">x:(右がプラス) y:(上がプラス) z:(小さいほど手前)、位置は画像の中心</param>
 	void SetPosition(const Float3& position) { m_position = position; }
 	/// <summary>
 	/// 数値をそのまま使った位置の設定
 	/// </summary>
-	/// <param name="x">横位置</param>
-	/// <param name="y">縦位置</param>
-	/// <param name="z">奥行き</param>
+	/// <param name="x">横位置(右がプラス)</param>
+	/// <param name="y">縦位置(上がプラス)</param>
+	/// <param name="z">奥行き(奥がプラス)</param>
 	void SetPosition(float x, float y, float z) { m_position = Float3(x, y, z); }
 	/// <summary>
 	/// 位置の取得
@@ -35,7 +33,7 @@ public:
 
 
 	/// <summary>
-	/// Float3を使って回転の指定
+	/// Float3を使った回転の指定
 	/// </summary>
 	/// <param name="rotation">単位は度。z:画面上の回転(プラスで反時計回り)。x,yは未使用</param>
 	void SetRotation(const Float3& rotation) { m_rotation = rotation; }

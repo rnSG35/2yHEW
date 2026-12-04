@@ -90,7 +90,7 @@
     <ClCompile Include="Source\Framework\DebugSystem\ImGuiManager.cpp">
       <Filter>ソース ファイル</Filter>
     </ClCompile>
-    <ClCompile Include="Source\Game\Component\Transform\CTransform.cpp">
+    <ClCompile Include="Source\Game\Object\Transform\Transform.cpp">
       <Filter>ソース ファイル</Filter>
     </ClCompile>
     <ClCompile Include="Source\Framework\Camera\Camera.cpp">
@@ -185,7 +185,7 @@
     <ClInclude Include="Source\Framework\DebugSystem\ImGuiManager.h">
       <Filter>ヘッダー ファイル</Filter>
     </ClInclude>
-    <ClInclude Include="Source\Game\Component\Transform\CTransform.h">
+    <ClInclude Include="Source\Game\Object\Transform\Transform.h">
       <Filter>ヘッダー ファイル</Filter>
     </ClInclude>
     <ClInclude Include="Source\Framework\Math\MathTypes.h">

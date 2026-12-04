@@ -5,7 +5,7 @@
 #include "../../../Framework/Texture/TextureManager.h"
 
 #include "../../Component/ShowObject/CShowObject.h"
-#include "../../Component/Transform/CTransform.h"
+#include "../Transform/Transform.h"
 #include "../../Component/H_Collision/CBoxCollider.h"
 
 #include "../../../Framework/DebugSystem/DebugLog.h"
@@ -15,9 +15,7 @@
 //---------------------------------------------------------
 SpriteObjectBase::SpriteObjectBase(const std::string& filePath) : m_filePath(filePath)
 {
-	//画像表示には位置が必要なので先につけておく
-	//OnInit()、シーンからもすぐにCTransformを使える
-	AddComponent<CTransform>();
+	//OnInit()、シーンからもすぐにを使える
 	AddComponent<CShowObject>();
 }
 
@@ -88,11 +86,9 @@ void SpriteObjectBase::Draw()
 		return;
 	}
 
-	//SpriteRendererにTexture、位置、サイズを渡して描画する
-	std::shared_ptr<CTransform> transform = GetComponent<CTransform>();
-
-	Float3 position = transform ? transform->GetPosition() : FLOAT3_ZERO;
-	Float3 rotation = transform ? transform->GetRotation() : FLOAT3_ZERO;
+	//Transformから位置と回転を取得
+	Float3 position = GetTransform().GetPosition();
+	Float3 rotation = GetTransform().GetRotation();
 
 	SpriteRenderer::GetInstance().Draw(
 		m_texture.get(),
@@ -121,12 +117,15 @@ void SpriteObjectBase::UnInitialize()
 //---------------------------------------------------------
 void SpriteObjectBase::SetPosition(const Float3& position)
 {
-	std::shared_ptr<CTransform> transform = GetComponent<CTransform>();
+	//std::shared_ptr<CTransform> transform = GetComponent<CTransform>();
 
-	if (transform)
-	{
-		transform->SetPosition(position);
-	}
+	//if (transform)
+	//{
+	//	transform->SetPosition(position);
+	//}
+
+	GetTransform().SetPosition(position);
+
 }
 
 //---------------------------------------------------------

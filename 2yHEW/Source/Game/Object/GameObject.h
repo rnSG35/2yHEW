@@ -1,6 +1,7 @@
 ﻿#pragma once
 //コンポーネントを持つ側
 #include "../Component/Base/ComponentBase.h"
+#include "Transform/Transform.h"
 
 #include "../../Framework/Math/MathTypes.h"
 #include <memory>
@@ -54,6 +55,10 @@ public:
 	/// <param name="isTrigger">trueならOnTrigger、fakseならOnCollisionを呼ぶ</param>
 	void NotifyCollision(eCollisionState state, GameObject* pOther, bool isTrigger);
 
+
+	Transform& GetTransform() { return m_transform; }
+	const Transform& GetTransform() const { return m_transform; }
+
 	/// <summary>
 	/// コンポーネント追加
 	/// </summary>
@@ -69,7 +74,6 @@ public:
 		//std::forwardを使うと、Input&を参照のまま渡すことができる
 		std::shared_ptr<T> component = std::make_shared<T>(std::forward<Args>(args)...);
 
-
 		//自分(GameObject)を持ち主として登録
 		//Initializeより先に設定するのは、
 		//Initializeの中で同じオブジェクトの別コンポーネントを探せるようにするため
@@ -77,6 +81,10 @@ public:
 
 		//GameObjectが管理する
 		m_components.push_back(component);
+
+		//更新の順番で並べ替える
+		//stable_sortは、順番の値が同じもの同士では、付けた順番を保つので、今までの動きが変わらない
+		std::stable_sort(m_components.begin(), m_components.end(), CompareUpdateOrder);
 
 		//コンポーネント初期化
 		component->Initialize();
@@ -135,7 +143,11 @@ public:
 	{
 		for (const auto& component : m_components)
 		{
-			component->Update();
+			//無効なコンポーネントは更新しない
+			if (component->IsEnabled())
+			{
+				component->Update();
+			}
 		}
 	}
 
@@ -162,5 +174,15 @@ protected:
 private:
 	//m_pInputを設定できるのはSceneBaseだけ
 	friend class SceneBase;
+
+
+	static bool CompareUpdateOrder(const std::shared_ptr<ComponentBase>& a, const std::shared_ptr<ComponentBase>& b)
+	{
+		return a->GetUpdateOrder() < b->GetUpdateOrder();
+	}
+
+	//位置と回転(すべてのGameObjectが持つ)
+	//コンポーネントにしないのは、外されることが無いようにするため
+	Transform m_transform;
 
 };

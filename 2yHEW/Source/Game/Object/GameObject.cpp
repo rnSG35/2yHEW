@@ -41,6 +41,11 @@ void GameObject::NotifyCollision(eCollisionState state, GameObject* pOther, bool
 
 	for (const auto& component : components)
 	{
+		//無効なコンポーネントには知らせない
+		if (!component->IsEnabled())
+		{
+			continue;
+		}
 		call(*component);
 	}
 }

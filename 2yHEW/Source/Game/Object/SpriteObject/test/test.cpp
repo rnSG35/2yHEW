@@ -3,7 +3,7 @@
 #include "../../../../Framework/Input/input.h"
 
 #include "../../../Component/ShowObject/CShowObject.h"
-#include "../../../Component/Transform/CTransform.h"
+#include "../../Transform/Transform.h"
 #include "../../../Component/H_Collision/CBoxCollider.h"
 
 #include "../../../../Framework/DebugSystem/DebugLog.h"
@@ -57,11 +57,8 @@ void Test::OnUpdate()
 
 	if (m_pInput && m_pInput->GetKeyPress(VK_R))
 	{
-		std::shared_ptr<CTransform> transform = GetComponent<CTransform>();
-		if (transform)
-		{
-			transform->Rotate(Float3(0.0f, 0.0f, 2.0f));
-		}
+			GetTransform().Rotate(Float3(0.0f, 0.0f, 2.0f));
+		
 	}
 
 }

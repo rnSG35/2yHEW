@@ -28,6 +28,8 @@
 #include <vector>		//std::vector               数が変わる配列(m_gameObjects・m_components)	
 #include <unordered_map>//キーで値を探す表(TextureManagerの読み込み画像)
 #include <concepts>		//std::derived_from         テンプレートに渡せる型の制限(AddComponent・AddGameObject)	
+//unordered_set
+//utility
 
 #include <fstream>			//std::ofstream                         ファイルへの書き込み(DebugLogのlog.txt)	
 #include <source_location>	//std::source_location                  ログを書いたファイル名と行番号の取得(DebugLog)	

@@ -3,21 +3,25 @@
 #include "../k_Gravity/CGravity.h"
 //#include "../../../Framework/Math/MathTypes.h"
 
-class CTransform;
-
 class CRigidBody :
     public ComponentBase
 {
 public:
-    /// <summary>
-    /// CTransformを取得して保存
-    /// </summary>
-    void Initialize() override;
+    ///// <summary>
+    ///// CTransformを取得して保存
+    ///// </summary>
+    //void Initialize() override;
 
     /// <summary>
     /// 重力で速さを増やし、速さの分だけ動かす
     /// </summary>
     void Update() override;
+
+    /// <summary>
+    /// 更新の順番(ほかのコンポーネントより先に動かす)
+    /// </summary>
+    /// <returns>-100</returns>
+    int GetUpdateOrder() const override { return -100; }
 
     /// <summary>
     /// 速さを設定する(ピクセル/フレーム)
@@ -68,8 +72,6 @@ public:
     void OnPushOut(const Float2& pushDirection);
 
 private:
-    //同じオブジェクトのCTransfotm(毎フレーム使うので保存して使いまわす)
-    CTransform* m_pTransform = nullptr;
     //速さ(ピクセル/フレーム)
     Float2 m_velocity = FLOAT2_ZERO;
     //このオブジェクトにかかる重力

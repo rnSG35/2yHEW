@@ -2,7 +2,7 @@
 
 #include "../../../../Framework/Input/input.h"
 
-#include "../../../Component/Transform/CTransform.h"
+#include "../../Transform/Transform.h"
 #include "../../../Component/H_Collision/CBoxCollider.h"
 #include "../../../Component/H_RigidBody/CRigidBody.h"
 //#include "../../../../Framework/Math/MathTypes.h"
@@ -30,7 +30,6 @@ void Player::OnInit()
 
 	// 光なので加算合成
 	//SetBlendMode(eSpriteBlendMode::ADDITIVE);
-	m_pPlayerTransform = GetComponent<CTransform>().get();
 
 	//押し戻しありの当たり判定
 	AddComponent<CBoxCollider>(false);
@@ -48,8 +47,8 @@ namespace
 
 void Player::OnUpdate()
 {
-	//入力かCTransformが設定されていなければ何もしない。nullptrを触って落ちないようにするため
-	if (m_pInput == nullptr || m_pPlayerTransform == nullptr)
+	//入力が設定されていなければ何もしない。nullptrを触って落ちないようにするため
+	if (m_pInput == nullptr )
 	{
 		return;
 	}
@@ -66,7 +65,7 @@ void Player::OnUpdate()
 			if (m_pInput->GetKeyPress(VK_LEFT) || m_pInput->GetKeyPress(VK_A)) { moveX -= m_moveSpeed; }
 			if (m_pInput->GetKeyPress(VK_RIGHT) || m_pInput->GetKeyPress(VK_D)) { moveX += m_moveSpeed; }
 
-			m_pPlayerTransform->Translate({ moveX, 0.0f, 0.0f });
+			/*m_pPlayerTransform->*/GetTransform().Translate({ moveX, 0.0f, 0.0f });
 
 			//スペースキーでジャンプ(地面に立っているときだけ飛べる)
 			if (m_pRigidbody && m_pInput->GetKeyTrigger(VK_SPACE))
@@ -80,7 +79,7 @@ void Player::OnUpdate()
 void Player::OnDraw()
 {
 #ifdef _DEBUG
-	if (m_pPlayerTransform == nullptr || m_pRigidbody == nullptr)
+	if (m_pRigidbody == nullptr)
 	{
 		return;
 	}
@@ -88,7 +87,7 @@ void Player::OnDraw()
 	ImGui::Begin("GameScene Debug");
 
 	//押し戻しが終わった後の位置
-	const Float3& currentPosition = m_pPlayerTransform->GetPosition();
+	const Float3& currentPosition = GetTransform().GetPosition();
 	ImGui::Text("Player X:%.2f Y:%.2f Z:%.2f", currentPosition.x, currentPosition.y, currentPosition.z);
 
 	//地面の上で、Yの速さが0付近・Groundedがtrueなら正常
@@ -99,7 +98,7 @@ void Player::OnDraw()
 	Float3 inputPosition = currentPosition;
 	if (ImGui::InputFloat3("Player位置", &inputPosition.x, "%.2f", ImGuiInputTextFlags_EnterReturnsTrue))
 	{
-		m_pPlayerTransform->SetPosition(inputPosition);
+		/*m_pPlayerTransform->*/GetTransform().SetPosition(inputPosition);
 
 		//空中に置いたときに、急に速く落ちないように速さを消す
 		m_pRigidbody->SetVelocity(FLOAT2_ZERO);
@@ -113,7 +112,6 @@ void Player::OnDraw()
 void Player::OnUnInit()
 {
 	m_pRigidbody = nullptr;
-	m_pPlayerTransform = nullptr;
 }
 
 void Player::OnCollisionEnter(GameObject* pOther)

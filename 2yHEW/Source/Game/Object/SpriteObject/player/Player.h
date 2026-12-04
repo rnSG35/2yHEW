@@ -1,7 +1,6 @@
 ﻿#pragma once
 #include "../SpriteObjectBase.h"
 
-class CTransform;
 class CRigidBody;
 
 class Player :
@@ -28,5 +27,4 @@ private:
 	//ジャンプの強さ(ピクセル/フレーム)
 	float m_jumpPower = 15.0f;
 
-	CTransform* m_pPlayerTransform = nullptr;
 };

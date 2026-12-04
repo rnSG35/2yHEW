@@ -4,8 +4,6 @@
 #include "../../../Framework/Math/MathTypes.h"
 #include <unordered_set>
 
-class CTransform;
-
 class CBoxCollider :
     public ComponentBase
 {
@@ -72,7 +70,7 @@ private:
     /// 判定に使える状態か(持ち主とCTransformがあるか)
     /// </summary>
     /// <returns>判定が可能か判定</returns>
-    bool IsActive() const { return m_pOwner != nullptr && m_pTransform != nullptr; }
+    bool IsActive() const { return m_pOwner != nullptr && IsEnabled(); }
 
     /// <summary>
     /// 相手と重なっているか調査
@@ -96,10 +94,6 @@ private:
 
     //trueなら押し戻しの時に動かされない(床や壁など)
     bool m_isStatic = false;
-
-    //同じオブジェクトのCTransform
-    //毎フレーム全員の位置を使うので、GetComponent()で探しなおさず保存して使いまわす
-    CTransform* m_pTransform = nullptr;
 
     //前のフレームで当たっていた相手
     //今のフレームと比べて、Enter・Stay・Exitを見分けるために使う

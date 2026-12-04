@@ -6,7 +6,7 @@
 #include "../../Object/SpriteObject/player/Player.h"
 #include "../../Object/SpriteObject/Ground/Ground.h"
 
-#include "../../Component/Transform/CTransform.h"
+#include "../../Object/Transform/Transform.h"
 
 
 //---------------------------------------------------------
@@ -39,14 +39,8 @@ void GameScene::Update()
 	//---------------------------------------------------------
 	if (m_pPlayer)
 	{
-		std::shared_ptr<CTransform> transform = m_pPlayer->GetComponent<CTransform>();
-
-		if (transform)
-
-		{
-			const Float3& playerPosition = transform->GetPosition();
+			const Float3& playerPosition = m_pPlayer->GetTransform().GetPosition();
 			m_camera.Follow(Float2(playerPosition.x, playerPosition.y), 0.1f);
-		}
 	}
 
 	//エンターキーでタイトルに戻る

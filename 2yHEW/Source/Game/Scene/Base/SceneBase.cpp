@@ -1,7 +1,7 @@
 ﻿#include "SceneBase.h"
 
 #include "../../../Framework/Renderer/SpriteRenderer.h"
-#include "../../Component/Transform/CTransform.h"
+#include "../../Object/Transform/Transform.h"
 #include "../../Component/H_Collision/CollisionManager.h"
 
 #include "../../../Framework/DebugSystem/DebugLog.h"
@@ -9,11 +9,10 @@
 namespace
 {
 	//オブジェクトの前後関係(z)を取得
-	//CTransformがないオブジェクトはz=0として扱う
+	//Transformがないオブジェクトはz=0として扱う
 	float GetDrawDepth(GameObject* pGameObject)
 	{
-		std::shared_ptr<CTransform> transform = pGameObject->GetComponent<CTransform>();
-		return transform ? transform->GetPosition().z : 0.0f;
+		return pGameObject->GetTransform().GetPosition().z;
 	}
 }
 

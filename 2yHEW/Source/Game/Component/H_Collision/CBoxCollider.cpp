@@ -1,7 +1,7 @@
 ﻿#include "CBoxCollider.h"
 
 #include "CollisionManager.h"
-#include "../Transform/CTransform.h"
+#include "../../Object/Transform/Transform.h"
 #include "../..//Object/GameObject.h"
 #include "../../../Framework/DebugSystem/DebugLog.h"
 
@@ -21,13 +21,6 @@ void CBoxCollider::Initialize()
 		return;
 	}
 
-	m_pTransform = m_pOwner->GetComponent<CTransform>().get();
-
-	if (m_pTransform == nullptr)
-	{
-		DebugLogWrite("CBoxColliderを付けたオブジェクトにCTransformが無い / CTransform not found");
-	}
-
 	//最初の大きさは、オブジェクトの大きさをそのまま使う
 	m_collisionSize = m_pOwner->GetSize();
 
@@ -37,7 +30,7 @@ void CBoxCollider::Initialize()
 //---------------------------------------------------------
 //重なっているか調べる
 //---------------------------------------------------------
-bool CBoxCollider::CheckOverlap(const CBoxCollider & other, Float2 & overlap) const
+bool CBoxCollider::CheckOverlap(const CBoxCollider& other, Float2& overlap) const
 {
 	const Float2 center = GetCollisionCenter();
 	const Float2 otherCenter = other.GetCollisionCenter();
@@ -56,6 +49,6 @@ bool CBoxCollider::CheckOverlap(const CBoxCollider & other, Float2 & overlap) co
 //---------------------------------------------------------
 Float2 CBoxCollider::GetCollisionCenter() const
 {
-	const Float3& position = m_pTransform->GetPosition();
-	return Float2(position.x,position.y);
+	const Float3& position = /*m_pTransform->GetPosition()*/GetTransform().GetPosition();
+	return Float2(position.x, position.y);
 }

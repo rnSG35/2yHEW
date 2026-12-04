@@ -1,7 +1,7 @@
 ﻿#include "CollisionManager.h"
 
 #include "CBoxCollider.h"
-#include "../Transform/CTransform.h"
+#include "../../Object/Transform/Transform.h"
 #include "../H_Rigidbody/CRigidBody.h"
 #include "../../Object/GameObject.h"
 
@@ -16,7 +16,7 @@ namespace
 	void NotifyPushOut(CBoxCollider& collider, const Float2& pushDirection)
 	{
 		std::shared_ptr<CRigidBody> rigidbody = collider.GetOwner()->GetComponent<CRigidBody>();
-		if (rigidbody)
+		if (rigidbody && rigidbody->IsEnabled())
 		{
 			rigidbody->OnPushOut(pushDirection);
 		}
@@ -180,18 +180,18 @@ void CollisionManager::PushOut(CBoxCollider& colliderA, CBoxCollider& colliderB,
 	//動かした方にだけ「押し戻された向き」を知らせる
 	if (colliderA.IsStatic())
 	{
-		colliderB.m_pTransform->Translate(pushB);
+		colliderB.GetTransform().Translate(pushB);
 		NotifyPushOut(colliderB, pushDirectionB);
 	}
 	else if (colliderB.IsStatic())
 	{
-		colliderA.m_pTransform->Translate(pushB * -1.0f);
+		colliderA.GetTransform().Translate(pushB * -1.0f);
 		NotifyPushOut(colliderA, pushDirectionA);
 	}
 	else
 	{
-		colliderB.m_pTransform->Translate(pushB * 0.5f);
-		colliderA.m_pTransform->Translate(pushB * -0.5f);
+		colliderB.GetTransform().Translate(pushB * 0.5f);
+		colliderA.GetTransform().Translate(pushB * -0.5f);
 		NotifyPushOut(colliderB, pushDirectionB);
 		NotifyPushOut(colliderA, pushDirectionA);
 	}
