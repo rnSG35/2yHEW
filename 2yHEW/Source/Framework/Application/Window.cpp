@@ -1,6 +1,4 @@
 ﻿#include "Window.h"
-#include "Application.h"
-#include "../DebugSystem/DebugLog.h"
 #include "../DebugSystem/ImGuiManager.h"
 
 //---------------------------------------------------------

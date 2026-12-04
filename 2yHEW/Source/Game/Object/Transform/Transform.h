@@ -1,8 +1,6 @@
 ﻿#pragma once
 #include "../../../Framework/Math/MathTypes.h"
 
-//#include "../../../../thirdParty/directxtk/include/SimpleMath.h"
-
 //位置を管理するコンポーネント、UnityのTransform
 class Transform
 {

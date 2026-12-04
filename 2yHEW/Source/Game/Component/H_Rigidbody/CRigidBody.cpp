@@ -1,6 +1,5 @@
 ﻿#include "CRigidBody.h"
 #include "../../Object/Transform/Transform.h"
-#include "../../Object/GameObject.h"
 
 #include "../../../Framework/DebugSystem/DebugLog.h"
 
@@ -13,20 +12,6 @@ namespace
 		return a.x * b.x + a.y * b.y;
 	}
 }
-
-////---------------------------------------------------------
-////初期化
-////---------------------------------------------------------
-//void CRigidBody::Initialize()
-//{
-//	if (m_pOwner == nullptr) { return; }
-//
-//	m_pTransform = m_pOwner->GetComponent<CTransform>().get();
-//	if (m_pTransform == nullptr)
-//	{
-//		DebugLogWrite("CRigidbodyを付けたオブジェクトにCTransformがない / CTransform not found");
-//	}
-//}
 
 //---------------------------------------------------------
 //更新

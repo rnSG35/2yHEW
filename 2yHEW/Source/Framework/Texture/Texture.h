@@ -2,7 +2,6 @@
 
 #include <d3d11.h>
 #include <wrl/client.h>
-//#include <string>
 
 //TextureLoaderから非公開メンバにアクセスできるようにする
 class TextureLoader;

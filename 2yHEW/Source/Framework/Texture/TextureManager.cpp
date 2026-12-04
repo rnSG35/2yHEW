@@ -1,5 +1,6 @@
-﻿#include "Texture.h"
-#include "../Texture/TextureManager.h"
+﻿#include "TextureManager.h"
+
+#include "Texture.h"
 #include "../Loader/TextureLoader.h"
 
 #include "../DebugSystem/DebugLog.h"

@@ -1,16 +1,12 @@
 ﻿#pragma once
 #include "../Base/ComponentBase.h"
 #include "../k_Gravity/CGravity.h"
-//#include "../../../Framework/Math/MathTypes.h"
+#include "../../../Framework/Math/MathTypes.h"
 
 class CRigidBody :
     public ComponentBase
 {
 public:
-    ///// <summary>
-    ///// CTransformを取得して保存
-    ///// </summary>
-    //void Initialize() override;
 
     /// <summary>
     /// 重力で速さを増やし、速さの分だけ動かす
