@@ -29,6 +29,13 @@ public:
 	void CheckCollisions();
 
 	/// <summary>
+	/// 登録されている当たり判定の一覧を取得
+	/// </summary>
+	/// <returns>vector、中身はCBoxColliderのポインタ</returns>
+	const std::vector<CBoxCollider*>& GetColliders() const { return m_colliders; }
+
+
+	/// <summary>
 	/// 全ての当たり判定の枠を、表示する・しないにまとめて切り替える
 	/// </summary>
 	/// <param name="isDebugDraw">bool型、trueなら全て表示</param>
@@ -46,10 +53,9 @@ public:
 	void DrawDebug() const;
 
 	/// <summary>
-	/// 登録されている当たり判定の一覧を取得
+	/// 当たり判定のデバッグ画面の中身を描く
 	/// </summary>
-	/// <returns>vector、中身はCBoxColliderのポインタ</returns>
-	const std::vector<CBoxCollider*>& GetColliders() const { return m_colliders; }
+	void DrawDebugGui();
 
 private:
 	CollisionManager() = default;

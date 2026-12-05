@@ -9,6 +9,9 @@
 #include "../../Framework/DebugSystem/DebugLog.h"
 #include "../../Framework/DebugSystem/DebugLineRenderer.h"
 
+#include "../Component/H_Collision/CollisionManager.h"
+#include "../../Framework/ImGui/DebugGuiManager.h"
+
 //---------------------------------------------------------
 //初期化
 //---------------------------------------------------------
@@ -25,6 +28,9 @@ bool GameManager::Init()
 		DebugLogWrite("SpriteRenderer初期化失敗");
 		return false;
 	}
+
+	//当たり判定のデバッグ画面を登録する
+	DebugGuiManager::GetInstance().RegisterPanel("当たり判定表示", []() {CollisionManager::GetInstance().DrawDebugGui(); });
 
 	//最初のシーン
 	if (!ChangeScene(TITLE))
@@ -88,6 +94,9 @@ void GameManager::Draw()
 //---------------------------------------------------------
 void GameManager::Exit()
 {
+	//登録した画面を外す
+	DebugGuiManager::GetInstance().Clear();
+
 	if (m_currentScene)
 	{
 		m_currentScene->UnInit();

@@ -18,6 +18,9 @@ Test::Test()
 
 void Test::OnInit()
 {
+	SetName("Test");
+	SetDebugGuiVisible(true);
+
 	//画面中央から見た表示位置
 	SetPosition(Float2(100.0f, 100.0f));
 
@@ -60,8 +63,23 @@ void Test::OnUpdate()
 			GetTransform().Rotate(Float3(0.0f, 0.0f, 2.0f));
 		
 	}
+}
+
+void Test::OnDraw()
+{
+
+
+}
+
+void Test::OnUnInit()
+{
+	m_pShowComponent = nullptr;
+}
+
+void Test::OnDebugGui()
+{
+
 #ifdef _DEBUG	//デバッグ用画面
-	ImGui::Begin("GameScene Debug");
 
 	//フレームレートを表示
 	ImGui::Text("FPS:%.2f", ImGui::GetIO().Framerate);
@@ -76,18 +94,5 @@ void Test::OnUpdate()
 			m_pShowComponent->SetVisible(isVisible);
 		}
 	}
-
-	ImGui::End();
 #endif
-}
-
-void Test::OnDraw()
-{
-
-
-}
-
-void Test::OnUnInit()
-{
-	m_pShowComponent = nullptr;
 }

@@ -80,6 +80,12 @@ protected:
 	//shared_ptrにすると、GameobjectとComponentがお互いを持ち合って解放されなくなるため使わない
 	GameObject* m_pOwner = nullptr;
 
+
+	/// <summary>
+	///	デバッグ用の表示(持ち主のウィンドウの中に表示される)、中身は#ifdef _DEBUGで囲むこと
+	/// </summary>
+	virtual void OnDebugGui() {}
+
 private:
 	//有効or無効(無効なら更新と通知を止める)
 	bool m_isEnabled = true;

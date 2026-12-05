@@ -6,6 +6,7 @@
 
 #include "../../../Framework/DebugSystem/DebugLineRenderer.h"
 #include "../../../Framework/DebugSystem/DebugLog.h"
+#include "../../../Framework/ImGui/DebugGuiManager.h"
 
 namespace
 {
@@ -93,6 +94,13 @@ void SceneBase::DrawGameObjects()
 	CollisionManager::GetInstance().DrawDebug();
 
 	DebugLineRenderer::GetInstance().Render(m_camera.GetViewProjectionMatrix());
+
+	//デバッグ用の画面を表示する
+	DebugGuiManager::GetInstance().Render();
+	for (auto& gameObject : m_gameObjects)
+	{
+		gameObject->DrawDebugGui();
+	}
 
 }
 

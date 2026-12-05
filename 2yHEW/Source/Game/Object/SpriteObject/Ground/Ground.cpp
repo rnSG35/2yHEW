@@ -11,6 +11,8 @@ Ground::Ground() : SpriteObjectBase("AppData/Assets/Textures/ground.png")
 
 void Ground::OnInit()
 {
+    SetName("Ground");
+
 	SetSize(Float2(1920.0f, 100.0f));
 	SetPosition(Float2(0.0f, -540.0f));
 

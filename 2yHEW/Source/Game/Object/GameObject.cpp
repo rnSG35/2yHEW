@@ -1,4 +1,8 @@
 ﻿#include "GameObject.h"
+
+#ifdef _DEBUG
+#include "../../../thirdParty/imgui/include/imgui.h"
+#endif
 //あとから共通のUpdate()などを追加していく
 
 void GameObject::NotifyCollision(eCollisionState state, GameObject* pOther, bool isTrigger)
@@ -48,4 +52,27 @@ void GameObject::NotifyCollision(eCollisionState state, GameObject* pOther, bool
 		}
 		call(*component);
 	}
+}
+
+void GameObject::DrawDebugGui()
+{
+#ifdef _DEBUG
+	if (!m_isDebugGuiVisible) return;
+
+	//「名前##番号」をタイトルにする。##のあとはオブジェクトのアドレスを付けて見分けられるようにしている
+	const std::string windowTitle = m_name + "##" + std::to_string(reinterpret_cast<uintptr_t>(this));
+	
+	if (ImGui::Begin(windowTitle.c_str()))
+	{
+		//オブジェクト自身の表示
+		OnDebugGui();
+
+		//付いているコンポーネントの表示(速さなどを見たいときに使う)
+		for (const auto& component : m_components)
+		{
+			component->OnDebugGui();
+		}
+	}
+	ImGui::End();
+#endif
 }

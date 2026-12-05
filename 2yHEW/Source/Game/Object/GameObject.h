@@ -8,6 +8,7 @@
 #include <vector>
 #include <concepts>
 #include <utility>
+#include <string>
 
 class Input;
 class SceneBase;
@@ -151,6 +152,28 @@ public:
 		}
 	}
 
+	/// <summary>
+	/// 名前を設定する
+	/// </summary>
+	/// <param name="name">string型、デバッグ画面やログで、オブジェクトを見分けるための名前</param>
+	void SetName(const std::string& name) { m_name = name; }
+
+	/// <summary>
+	/// 名前を取得
+	/// </summary>
+	/// <returns>string型、m_name</returns>
+	const std::string& GetName() const { return m_name; }
+
+	/// <summary>
+	/// デバッグGUIの表示状態を設定。
+	/// </summary>
+	/// <param name="isDebugGuiVisible">bool型、デバッグGUIを表示する場合は true、非表示にする場合は false を指定します。</param>
+	void SetDebugGuiVisible(bool isDebugGuiVisible) { m_isDebugGuiVisible = isDebugGuiVisible; }
+
+	/// <summary>
+	/// デバッグ用のウィンドウを表示する
+	/// </summary>
+	void DrawDebugGui();
 protected:
 	//vector型、登録されたコンポーネントを保持する
 	std::vector<std::shared_ptr<ComponentBase>> m_components;
@@ -171,6 +194,11 @@ protected:
 	virtual void OnTriggerStay(GameObject* pOther) {}
 	virtual void OnTriggerExit(GameObject* pOther) {}
 
+	/// <summary>
+	/// デバッグ用の表示(派生クラスでoverrideして、ImGuiの処理を書く)ImGui::Begin()/End()は書かなくていい
+	/// </summary>
+	virtual void OnDebugGui() {}
+
 private:
 	//m_pInputを設定できるのはSceneBaseだけ
 	friend class SceneBase;
@@ -185,4 +213,8 @@ private:
 	//コンポーネントにしないのは、外されることが無いようにするため
 	Transform m_transform;
 
+	//名前
+	std::string m_name = "Object";
+	//デバッグ用のウィンドウを表示するかどうか
+	bool m_isDebugGuiVisible = false;
 };

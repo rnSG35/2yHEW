@@ -8,6 +8,10 @@
 #include <unordered_map>
 #include <unordered_set>
 
+#ifdef _DEBUG
+#include "../../../../thirdParty/imgui/include/imgui.h"
+#endif
+
 namespace
 {
 	//押し戻したことを、そのオブジェクトのCRigidbodyに知らせる
@@ -174,6 +178,38 @@ void CollisionManager::DrawDebug() const
 	{
 		pCollider->DrawDebug();
 	}
+}
+
+//---------------------------------------------------------
+//当たり判定のデバッグ画面
+//---------------------------------------------------------
+void CollisionManager::DrawDebugGui()
+{
+#ifdef _DEBUG
+	//全てのオブジェクトの当たり判定
+	bool isAllDebugDraw = IsAllDebugDraw();
+
+	if (ImGui::Checkbox("全てのオブジェクトの当たり判定", &isAllDebugDraw)) { SetAllDebugDraw(isAllDebugDraw); }
+
+	ImGui::Separator();
+
+	//オブジェクトごとの当たり判定
+	for (CBoxCollider* pCollider : m_colliders)
+	{
+		GameObject* pOwner = pCollider->GetOwner();
+
+		if (pOwner == nullptr)	continue;
+
+		const std::string label = pOwner->GetName() + "当たり判定##" + std::to_string(reinterpret_cast<uintptr_t>(pCollider));
+
+		bool isDebugDraw = pCollider->IsDebugDraw();
+
+		if (ImGui::Checkbox(label.c_str(), &isDebugDraw))
+		{
+			pCollider->SetDebugDraw(isDebugDraw);
+		}
+	}
+#endif
 }
 
 //---------------------------------------------------------

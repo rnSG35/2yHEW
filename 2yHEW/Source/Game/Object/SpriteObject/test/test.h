@@ -16,6 +16,8 @@ private:
 	void OnDraw() override;
 	void OnUnInit() override;
 
+	void OnDebugGui() override;
+
 private:
 	CShowObject* m_pShowComponent = nullptr;
 };

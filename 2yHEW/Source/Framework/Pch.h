@@ -30,7 +30,7 @@
 #include <unordered_map>//キーで値を探す表(TextureManagerの読み込み画像)
 #include <unordered_set>//重複しない値の集まり(CBoxColliderの前のフレームで当たっていた相手)
 #include <concepts>		//std::derived_from         テンプレートに渡せる型の制限(AddComponent・AddGameObject)	
-
+#include <functional>	//std::function             「関数を変数に入れられる方」
 #include <fstream>			//std::ofstream                         ファイルへの書き込み(DebugLogのlog.txt)	
 #include <source_location>	//std::source_location                  ログを書いたファイル名と行番号の取得(DebugLog)	
 #include <cmath>			//std::sqrt・std::sin・std::cos         平方根や三角関数(MathTypesの正規化・SpriteRenderer)	

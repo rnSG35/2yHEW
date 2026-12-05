@@ -20,6 +20,11 @@ Player::Player()
 
 void Player::OnInit()
 {
+	//デバッグ画面に表示する名前
+	SetName("Player");
+	//Playerのウィンドウを表示する
+	SetDebugGuiVisible(true);
+
 	//位置
 	SetPosition(Float2(500.0f, 0.0f));
 
@@ -49,7 +54,7 @@ namespace
 void Player::OnUpdate()
 {
 	//入力が設定されていなければ何もしない。nullptrを触って落ちないようにするため
-	if (m_pInput == nullptr )
+	if (m_pInput == nullptr)
 	{
 		return;
 	}
@@ -76,25 +81,28 @@ void Player::OnUpdate()
 		}
 	}
 	DebugLineRenderer& debugLine = DebugLineRenderer::GetInstance();
-
-	////原点に座標軸を描く(X:赤で右へ、Y:緑で上へ伸びれば座標の向きが正しい)
-	//debugLine.AddLine(FLOAT2_ZERO, Float2(200.0f, 0.0f), Float4(1.0f, 0.0f, 0.0f, 1.0f));
-	//debugLine.AddLine(FLOAT2_ZERO, Float2(0.0f, 200.0f), Float4(0.0f, 1.0f, 0.0f, 1.0f));
-
-	////プレイヤーの画像の大きさで枠を描く(水色)
-	//const Float3& position = GetTransform().GetPosition();
-	//debugLine.AddRect(Float2(position.x, position.y), GetSize(), Float4(0.0f, 1.0f, 1.0f, 1.0f));
 }
 
 void Player::OnDraw()
+{}
+
+void Player::OnUnInit()
+{
+	m_pRigidbody = nullptr;
+}
+
+void Player::OnCollisionEnter(GameObject* pOther)
+{
+	DebugLogWrite("Playerが何かに当たった");
+}
+
+void Player::OnDebugGui()
 {
 #ifdef _DEBUG
 	if (m_pRigidbody == nullptr)
 	{
 		return;
 	}
-
-	ImGui::Begin("GameScene Debug");
 
 	//押し戻しが終わった後の位置
 	const Float3& currentPosition = GetTransform().GetPosition();
@@ -113,18 +121,5 @@ void Player::OnDraw()
 		//空中に置いたときに、急に速く落ちないように速さを消す
 		m_pRigidbody->SetVelocity(FLOAT2_ZERO);
 	}
-
-	ImGui::End();
 #endif
-
-}
-
-void Player::OnUnInit()
-{
-	m_pRigidbody = nullptr;
-}
-
-void Player::OnCollisionEnter(GameObject* pOther)
-{
-	DebugLogWrite("Playerが何かに当たった");
 }
