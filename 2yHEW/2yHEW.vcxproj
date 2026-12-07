@@ -140,6 +140,7 @@
     </Link>
   </ItemDefinitionGroup>
   <ItemGroup>
+    <ClCompile Include="Source\Game\Component\C_Mikomoto\Sway\CSwayMove.cpp" />
     <ClCompile Include="Source\Framework\ImGui\DebugGuiManager.cpp" />
     <ClCompile Include="Source\Framework\DebugSystem\DebugLineRenderer.cpp" />
     <ClCompile Include="Source\Framework\Loader\ShaderLoader.cpp" />
@@ -176,10 +177,13 @@
     <ClCompile Include="Source\Game\Object\SpriteObject\SpriteObjectBase.cpp" />
     <ClCompile Include="Source\Game\Object\SpriteObject\O_Mikomoto\Test\Test.cpp" />
     <ClCompile Include="Source\Framework\Renderer\SpriteRenderer.cpp" />
+    <ClCompile Include="Source\Game\Object\SpriteObject\O_Mikomoto\Test\Next\TestSideSway.cpp" />
+    <ClCompile Include="Source\Game\Object\SpriteObject\O_Mikomoto\Test\Next\TestVerticalSway.cpp" />
     <ClCompile Include="thirdParty\stb_image\stb_image.cpp" />
     <ClCompile Include="Source\Game\Scene\Title\TitleScene.cpp" />
   </ItemGroup>
   <ItemGroup>
+    <ClInclude Include="Source\Game\Component\C_Mikomoto\Sway\CSwayMove.h" />
     <ClInclude Include="Source\Framework\ImGui\DebugGuiManager.h" />
     <ClInclude Include="Source\Framework\DebugSystem\DebugLineRenderer.h" />
     <ClInclude Include="Source\Framework\Loader\ShaderLoader.h" />
@@ -213,6 +217,8 @@
     <ClInclude Include="Source\Game\Object\SpriteObject\SpriteObjectBase.h" />
     <ClInclude Include="Source\Game\Object\SpriteObject\O_Mikomoto\Test\Test.h" />
     <ClInclude Include="Source\Framework\Renderer\SpriteRenderer.h" />
+    <ClInclude Include="Source\Game\Object\SpriteObject\O_Mikomoto\Test\Next\TestSideSway.h" />
+    <ClInclude Include="Source\Game\Object\SpriteObject\O_Mikomoto\Test\Next\TestVerticalSway.h" />
     <ClInclude Include="thirdParty\stb_image\stb_image.h" />
     <ClInclude Include="Source\Game\Scene\Title\TitleScene.h" />
   </ItemGroup>

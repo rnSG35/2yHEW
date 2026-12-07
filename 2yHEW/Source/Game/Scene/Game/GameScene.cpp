@@ -3,8 +3,10 @@
 #include "../../../Framework/Input/input.h"
 #include "../../Object/Transform/Transform.h"
 #include "../../Component/C_Mikomoto/Collision/CollisionManager.h"
+#include "../../Component/C_Mikomoto/Sway/CSwayMove.h"
 
-#include "../../Object/SpriteObject/O_Mikomoto/Test/test.h"
+#include "../../Object/SpriteObject/O_Mikomoto/Test/Next/TestSideSway.h"
+#include "../../Object/SpriteObject/O_Mikomoto/Test/Next/TestVerticalSway.h"
 #include "../../Object/SpriteObject/O_Mikomoto/Player/Player.h"
 #include "../../Object/SpriteObject/O_Mikomoto/Ground/Ground.h"
 
@@ -17,7 +19,12 @@ bool GameScene::Init()
 	//DebugLogWrite("GameScene初期化 / GameScene Init");
 
 	//追加した順番に描画される(後の者が手前)
-	AddGameObject<Test>();
+	AddGameObject<Test>(Float2(0.0f,200.0f));
+	AddGameObject<TestSideSway>(Float2(-400.0f, 200.0f));
+	AddGameObject<TestVerticalSway>(Float2(400.0f, 200.0f));
+	TestSideSway* pSpecialTest = AddGameObject<TestSideSway>(Float2(0.0f, -100.0f));
+	pSpecialTest->AddComponent<CSwayMove>(eSwayAxis::VERTICAL, 50.0f, 6.0f);
+
 	m_pPlayer = AddGameObject<Player>();
 	AddGameObject<Ground>();
 	return InitGameObjects();
