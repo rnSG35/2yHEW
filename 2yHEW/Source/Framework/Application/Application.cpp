@@ -14,8 +14,12 @@
 //---------------------------------------------------------
 bool Application::AppInit(int nShowCmd, bool isFullScreen, int screenWidth, int screenHeight)
 {
+	//カメラの範囲に使うので画面サイズを覚えておく
+	m_screenWidth = screenWidth;
+	m_screenHeight = screenHeight;
+
 	//ウィンドウ生成
-	if (!m_window.Create(screenWidth, screenHeight, L"HEW2026"))
+	if (!m_window.Create(screenWidth, screenHeight, L"HEW2026", isFullScreen))
 	{
 		return false;
 	}
@@ -23,10 +27,7 @@ bool Application::AppInit(int nShowCmd, bool isFullScreen, int screenWidth, int 
 	// DirectX初期化
 	// Window生成後でないとHWNDが存在しないため、
 	// Graphicsの初期化はここで行う。
-	if (!Graphics::GetInstance().Initialize(
-		m_window.GetHwnd(),
-		screenWidth,
-		screenHeight))
+	if (!Graphics::GetInstance().Initialize(m_window.GetHwnd(), screenWidth, screenHeight))
 	{
 		return false;
 	}
@@ -94,7 +95,7 @@ void Application::AppLoop()
 			if (game.IsQuitRequested())
 			{
 				DebugLogWrite("ゲーム終了 / Game Quit");
-				
+
 				//ウィンドウを閉じる
 				DestroyWindow(m_window.GetHwnd());
 				break;

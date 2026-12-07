@@ -21,6 +21,9 @@ public:
 	//HWND取得
 	HWND GetHwnd() { return m_window.GetHwnd(); }
 
+	int GetScreenWidth() const { return m_screenWidth; }
+	int GetScreenHeight() const { return m_screenHeight; }
+
 private:
 	//コンストラクタ・デストラクタ
 	Application() = default;
@@ -34,4 +37,7 @@ private:
 	Application& operator=(const Application&&) = delete;
 
 	Window m_window;
+
+	int m_screenWidth = 0;
+	int m_screenHeight = 0;
 };

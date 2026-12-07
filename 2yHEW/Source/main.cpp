@@ -14,8 +14,17 @@ extern "C" {
 	__declspec(dllexport) int AmdPowerXpressRequestHighPerformance = 1;
 }
 
+
+
+#ifdef _DEBUG
 static const int WINDOW_WIDTH = 1280;
 static const int WINDOW_HEIGHT = 720;
+static const bool IS_FULL_SCREEN = false;
+#else
+static const int WINDOW_WIDTH = 1920;
+static const int WINDOW_HEIGHT = 1080;
+static const bool IS_FULL_SCREEN = true;
+#endif
 
 //---------------------------------------------------------
 //エントリーポイント
@@ -39,7 +48,7 @@ int WINAPI WinMain(_In_ HINSTANCE hInstance, _In_opt_ HINSTANCE hPrevInstance, _
 	Application& App = Application::GetInstance();
 
 	//ウィンドウ作成
-	if (!App.AppInit(nShowCmd, false, WINDOW_WIDTH, WINDOW_HEIGHT))
+	if (!App.AppInit(nShowCmd, IS_FULL_SCREEN, WINDOW_WIDTH, WINDOW_HEIGHT))
 	{
 		CoUninitialize();
 		return 0;

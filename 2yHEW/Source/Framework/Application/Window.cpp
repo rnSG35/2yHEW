@@ -4,7 +4,7 @@
 //---------------------------------------------------------
 //ウィンドウ生成
 //---------------------------------------------------------
-bool Window::Create(int width, int height, const wchar_t* title)
+bool Window::Create(int width, int height, const wchar_t* title, bool isFullScreen)
 {
 	//ウィンドウクラス情報
 	WNDCLASSEX windowClass{};
@@ -28,22 +28,65 @@ bool Window::Create(int width, int height, const wchar_t* title)
 		width,
 		height
 	};
-	AdjustWindowRect(
-		&windowRect,
-		WS_OVERLAPPEDWINDOW,
-		FALSE
-	);
+	//AdjustWindowRect(
+	//	&windowRect,
+	//	WS_OVERLAPPEDWINDOW,
+	//	FALSE
+	//);
 
+	////ウィンドウを生成
+	//m_hWnd = CreateWindowEx(
+	//	0,
+	//	L"WindowClass",
+	//	title,
+	//	WS_OVERLAPPEDWINDOW,
+	//	CW_USEDEFAULT,
+	//	CW_USEDEFAULT,
+	//	/*width*/windowRect.right - windowRect.left,
+	//	/*height*/windowRect.bottom - windowRect.top,
+	//	nullptr,
+	//	nullptr,
+	//	GetModuleHandle(nullptr),
+	//	nullptr
+	//);
+
+	DWORD windowStyle = WS_OVERLAPPEDWINDOW;
+	int windowX = CW_USEDEFAULT;
+	int windowY = CW_USEDEFAULT;
+	int windowWidth = width;
+	int windowHeight = height;
+
+	if (isFullScreen)
+	{
+		//フルスクリーン状態
+		windowStyle = WS_POPUP;
+		//ウィンドウを出すモニター(メインモニター)の範囲を取得
+		HMONITOR monitor = MonitorFromPoint(POINT{ 0,0 }, MONITOR_DEFAULTTOPRIMARY);
+		MONITORINFO monitorInfo{};
+		monitorInfo.cbSize = sizeof(MONITORINFO);
+		GetMonitorInfo(monitor, &monitorInfo);
+		windowX = monitorInfo.rcMonitor.left;
+		windowY = monitorInfo.rcMonitor.top;
+		windowWidth = monitorInfo.rcMonitor.right - monitorInfo.rcMonitor.left;
+		windowHeight = monitorInfo.rcMonitor.bottom - monitorInfo.rcMonitor.top;
+	}
+	else
+	{
+		RECT windowRect = { 0,0,width,height };
+		AdjustWindowRect(&windowRect, windowStyle, FALSE);
+		windowWidth = windowRect.right - windowRect.left;
+		windowHeight = windowRect.bottom - windowRect.top;
+	}
 	//ウィンドウを生成
 	m_hWnd = CreateWindowEx(
 		0,
 		L"WindowClass",
 		title,
-		WS_OVERLAPPEDWINDOW,
-		CW_USEDEFAULT,
-		CW_USEDEFAULT,
-		/*width*/windowRect.right - windowRect.left,
-		/*height*/windowRect.bottom - windowRect.top,
+		windowStyle,
+		windowX,
+		windowY,
+		windowWidth,
+		windowHeight,
 		nullptr,
 		nullptr,
 		GetModuleHandle(nullptr),

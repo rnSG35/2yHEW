@@ -1,5 +1,6 @@
 ﻿#include "GameManager.h"
 
+#include "Application/Application.h"
 #include "Renderer/SpriteRenderer.h"
 #include "Texture/TextureManager.h"
 
@@ -19,8 +20,8 @@ bool GameManager::Init()
 {
 	DebugLogWrite("Gameクラス初期化開始 / GameInit start");
 
-	const UINT SCREEN_WIDTH = 1280;
-	const UINT SCREEN_HEIGHT = 720;
+	const UINT SCREEN_WIDTH = static_cast<UINT>(Application::GetInstance().GetScreenWidth());
+	const UINT SCREEN_HEIGHT = static_cast<UINT>(Application::GetInstance().GetScreenHeight());
 
 	// 2D画像描画機能を初期化
 	if (!SpriteRenderer::GetInstance().Initialize(SCREEN_WIDTH,SCREEN_HEIGHT))
