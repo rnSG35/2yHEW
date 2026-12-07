@@ -47,7 +47,10 @@ public:
     /// 重力を取得する(強さの変更などに使う)
     /// </summary>
     /// <returns></returns>
-    CGravity& GetGravity() { return m_gravity; }
+    CGravity* GetpGravity()
+    {
+        return m_pGravity;
+    }
 
     /// <summary>
     /// 地面(重力の向きにある物)の上に立っているか
@@ -67,11 +70,22 @@ public:
     /// <param name="pushDirection">押し戻された向き(長さ1)</param>
     void OnPushOut(const Float2& pushDirection);
 
+    /// <summary>
+    /// このRigidBodyが使用するCGravityコンポーネントを設定する
+    /// </summary>
+    /// <param name="pGravity">
+    /// 同じGameObjectに追加されたCGravity
+    /// </param>
+    void SetGravityComponent(CGravity* pGravity)
+    {
+        m_pGravity = pGravity;
+    }
+
 private:
     //速さ(ピクセル/フレーム)
     Float2 m_velocity = FLOAT2_ZERO;
     //このオブジェクトにかかる重力
-    CGravity m_gravity;
+    CGravity* m_pGravity = nullptr;
     //重力を使うか否か
     bool m_useGravity = true;
 

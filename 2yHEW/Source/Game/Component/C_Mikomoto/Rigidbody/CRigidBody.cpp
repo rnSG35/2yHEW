@@ -25,10 +25,10 @@ void CRigidBody::Update()
 
 	if (m_useGravity)
 	{
-		const Float2 gravityVector = m_gravity.GetGravityVector();
+		const Float2 gravityVector = m_pGravity->GetGravityVector();
 
 		//重力の向きに速さを足す
-		m_velocity += gravityVector * m_gravity.GetGravityPower();
+		m_velocity += gravityVector * m_pGravity->GetGravityPower();
 
 		//重力の向きの速さだけ上限で止める
 		//横の速さまで制限しないように、重力の向きの成分だけを取り出して調べる
@@ -48,7 +48,7 @@ void CRigidBody::Update()
 //---------------------------------------------------------
 void CRigidBody::SetGravityDirection(eGravityDirection direction)
 {
-	m_gravity.SetGravityDirection(direction);
+	m_pGravity->SetGravityDirection(direction);
 
 	//前の向きでたまった速さを消す
 	m_velocity = FLOAT2_ZERO;
@@ -63,7 +63,7 @@ void CRigidBody::Jump(float jumpPower)
 	if (!m_isGrounded) { return; }
 
 	//重力の向きの速さを消してから、反対の向きに速さを与える
-	const Float2 gravityVector = m_gravity.GetGravityVector();
+	const Float2 gravityVector = m_pGravity->GetGravityVector();
 	m_velocity -= gravityVector * Dot(m_velocity, gravityVector);
 	m_velocity += gravityVector * -jumpPower;
 
@@ -85,7 +85,7 @@ void CRigidBody::OnPushOut(const Float2& pushDirection)
 
 	//重力と反対の向きに押し戻された=重力の向きに物がある=地面に立っている
 	//横の壁に押し戻されたときは、ここに入らないので着地にならない
-	if (Dot(pushDirection, m_gravity.GetGravityVector()) < 0.0f)
+	if (Dot(pushDirection, m_pGravity->GetGravityVector()) < 0.0f)
 	{
 		m_hasGroundContact = true;
 	}

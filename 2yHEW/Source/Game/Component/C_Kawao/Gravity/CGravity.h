@@ -1,5 +1,6 @@
 ﻿#pragma once
 #include"../../../../Framework/Math/MathTypes.h"
+#include"../../Base/ComponentBase.h"
 
 //---------------------------------------------------------
 // 重力方向
@@ -21,7 +22,7 @@ enum class eGravityDirection
 // 現在の重力方向と重力の強さを管理し、
 // プレイヤーの速度へ重力を加える
 //---------------------------------------------------------
-class CGravity
+class CGravity: public ComponentBase
 {
 public:
 

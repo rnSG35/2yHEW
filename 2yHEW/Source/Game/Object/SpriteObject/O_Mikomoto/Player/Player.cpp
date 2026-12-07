@@ -40,8 +40,17 @@ void Player::OnInit()
 	//押し戻しありの当たり判定
 	AddComponent<CBoxCollider>(false);
 
-	//速さと重力で動くようにする
+	//重力コンポーネントを追加
+	m_pGravity = AddComponent<CGravity>().get();
+
+	//速さで動くようにする
 	m_pRigidbody = AddComponent<CRigidBody>().get();
+
+	//CRigidBodyがPlayerのCGravityを使うように設定
+	if (m_pRigidbody != nullptr)
+	{
+		m_pRigidbody->SetGravityComponent(m_pGravity);
+	}
 }
 
 
@@ -89,6 +98,8 @@ void Player::OnDraw()
 void Player::OnUnInit()
 {
 	m_pRigidbody = nullptr;
+
+	m_pGravity = nullptr;
 }
 
 void Player::OnCollisionEnter(GameObject* pOther)
