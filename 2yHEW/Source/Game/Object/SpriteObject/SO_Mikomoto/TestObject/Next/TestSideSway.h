@@ -1,5 +1,5 @@
 ﻿#pragma once
-#include "../Test.h"
+#include "../TestObject.h"
 class TestSideSway :
     public Test
 {

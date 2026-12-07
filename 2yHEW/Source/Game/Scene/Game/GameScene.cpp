@@ -2,13 +2,13 @@
 
 #include "../../../Framework/Input/input.h"
 #include "../../Object/Transform/Transform.h"
-#include "../../Component/C_Mikomoto/Collision/CollisionManager.h"
-#include "../../Component/C_Mikomoto/Sway/CSwayMove.h"
 
-#include "../../Object/SpriteObject/O_Mikomoto/Test/Next/TestSideSway.h"
-#include "../../Object/SpriteObject/O_Mikomoto/Test/Next/TestVerticalSway.h"
-#include "../../Object/SpriteObject/O_Mikomoto/Player/Player.h"
-#include "../../Object/SpriteObject/O_Mikomoto/Ground/Ground.h"
+#include "C_Mikomoto/Collision/CollisionManager.h"
+#include "C_Mikomoto/Sway/CSwayMove.h"
+#include "SO_Mikomoto/TestObject/Next/TestSideSway.h"
+#include "SO_Mikomoto/TestObject/Next/TestVerticalSway.h"
+#include "SO_Mikomoto/Player/Player.h"
+#include "SO_Mikomoto/Ground/Ground.h"
 
 //---------------------------------------------------------
 //初期化
