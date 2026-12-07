@@ -1,15 +1,15 @@
 ﻿#include "test.h"
 
-#include "../../../../Framework/Input/input.h"
+#include "../../../../../Framework/Input/input.h"
 
-#include "../../../Component/ShowObject/CShowObject.h"
-#include "../../Transform/Transform.h"
-#include "../../../Component/C_Mikomoto/Collision/CBoxCollider.h"
+#include "../../../../Component/ShowObject/CShowObject.h"
+#include "../../../Transform/Transform.h"
+#include "../../../../Component/C_Mikomoto/Collision/CBoxCollider.h"
 
-#include "../../../../Framework/DebugSystem/DebugLog.h"
+#include "../../../../../Framework/DebugSystem/DebugLog.h"
 
 #ifdef _DEBUG
-#include "../../../../../thirdParty/imgui/include/imgui.h"
+#include "../../../../../../thirdParty/imgui/include/imgui.h"
 #endif
 Test::Test()
 	: SpriteObjectBase(

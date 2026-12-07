@@ -1,8 +1,8 @@
 ﻿#include "Ground.h"
-#include "../../../Component/C_Mikomoto/Collision/CBoxCollider.h"
-#include "../../../Component/ShowObject/CShowObject.h"
+#include "../../../../Component/C_Mikomoto/Collision/CBoxCollider.h"
+#include "../../../../Component/ShowObject/CShowObject.h"
 
-#include "../../../../Framework/DebugSystem/DebugLog.h"
+#include "../../../../../Framework/DebugSystem/DebugLog.h"
 
 Ground::Ground() : SpriteObjectBase("AppData/Assets/Textures/ground.png")
 {

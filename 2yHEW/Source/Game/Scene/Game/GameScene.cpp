@@ -4,9 +4,9 @@
 #include "../../Object/Transform/Transform.h"
 #include "../../Component/C_Mikomoto/Collision/CollisionManager.h"
 
-#include "../../Object/SpriteObject/test/test.h"
-#include "../../Object/SpriteObject/player/Player.h"
-#include "../../Object/SpriteObject/Ground/Ground.h"
+#include "../../Object/SpriteObject/O_Mikomoto/Test/test.h"
+#include "../../Object/SpriteObject/O_Mikomoto/Player/Player.h"
+#include "../../Object/SpriteObject/O_Mikomoto/Ground/Ground.h"
 
 //---------------------------------------------------------
 //初期化
