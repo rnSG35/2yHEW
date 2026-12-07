@@ -45,13 +45,13 @@ void Test::OnInit()
 void Test::OnUpdate()
 {
 
-	if (m_pInput && m_pInput->GetKeyTrigger(VK_SPACE))
-	{
-		if (m_pShowComponent)
-		{
-			m_pShowComponent->Toggle();
-		}
-	}
+	//if (m_pInput && m_pInput->GetKeyTrigger(VK_SPACE))
+	//{
+	//	if (m_pShowComponent)
+	//	{
+	//		m_pShowComponent->Toggle();
+	//	}
+	//}
 
 	if (m_pInput && m_pInput->GetKeyPress(VK_R))
 	{
@@ -77,7 +77,7 @@ void Test::OnDebugGui()
 #ifdef _DEBUG	//デバッグ用画面
 
 	//フレームレートを表示
-	ImGui::Text("FPS:%.2f", ImGui::GetIO().Framerate);
+	//ImGui::Text("FPS:%.2f", ImGui::GetIO().Framerate);
 
 	if (m_pShowComponent)
 	{
