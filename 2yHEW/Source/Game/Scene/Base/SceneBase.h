@@ -95,10 +95,11 @@ protected:
 	/// </summary>
 	/// <typeparam name="T">追加するオブジェクトのクラス名</typeparam>
 	/// <returns></returns>
-	template<std::derived_from<GameObject> T>
-	T* AddGameObject()
+	template<std::derived_from<GameObject> T,class...Args>
+	T* AddGameObject(Args&&... args)
 	{
-		std::unique_ptr<T> gameObject = std::make_unique<T>();
+		//受け取った引数をそのままコンストラクタに渡す
+		std::unique_ptr<T> gameObject = std::make_unique<T>(std::forward<Args>(args)...);
 
 		//シーンが持っている入力をオブジェクトに渡す
 		gameObject->m_pInput = &m_input;
