@@ -1,11 +1,11 @@
 ﻿#include "CSwayMove.h"
 
-#include "../../../Object/GameObject.h"
+#include "GameObject.h"
 #include <cmath>
 #include <numbers>
 
 #ifdef _DEBUG
-#include "../../../../../thirdParty/imgui/include/imgui.h"
+#include "imgui/include/imgui.h"
 #endif
 
 namespace

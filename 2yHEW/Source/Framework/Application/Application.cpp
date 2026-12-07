@@ -1,10 +1,10 @@
 ﻿#include "Application.h"
 #include "FpsManager.h"
-#include "../Graphics/Graphics.h"
-#include "../../Game/Core/GameManager.h"
+#include "Graphics/Graphics.h"
+#include "GameManager.h"
 
-#include "../DebugSystem/DebugLog.h"
-#include "../ImGui/ImGuiManager.h"
+#include "DebugSystem/DebugLog.h"
+#include "ImGui/ImGuiManager.h"
 
 //---------------------------------------------------------
 //アプリケーション初期化

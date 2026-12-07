@@ -1,5 +1,5 @@
 ﻿#include "ComponentBase.h"
-#include "../../Object/GameObject.h"
+#include "GameObject.h"
 
 //---------------------------------------------------------
 //有効・無効の切り替え

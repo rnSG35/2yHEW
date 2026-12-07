@@ -1,9 +1,9 @@
 ﻿#include "TextureManager.h"
 
 #include "Texture.h"
-#include "../Loader/TextureLoader.h"
+#include "Loader/TextureLoader.h"
 
-#include "../DebugSystem/DebugLog.h"
+#include "DebugSystem/DebugLog.h"
 
 //---------------------------------------------------------
 //TextureManagerのシングルトンを取得

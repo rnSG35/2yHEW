@@ -1,7 +1,7 @@
 ﻿#include "CRigidBody.h"
-#include "../../../Object/Transform/Transform.h"
+#include "Transform/Transform.h"
 
-#include "../../../../Framework/DebugSystem/DebugLog.h"
+#include "DebugSystem/DebugLog.h"
 
 namespace
 {

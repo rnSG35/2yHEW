@@ -1,6 +1,6 @@
 ﻿#pragma once
-#include "../../Object/GameObject.h"
-#include "../../../Framework/Camera/Camera.h"
+#include "GameObject.h"
+#include "Camera/Camera.h"
 
 #include <memory>
 #include <vector>

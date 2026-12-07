@@ -1,6 +1,6 @@
 ﻿//TestSideSway.cpp
 #include "TestSideSway.h"
-#include "../../../../../Component/C_Mikomoto/Sway/CSwayMove.h"
+#include "C_Mikomoto/Sway/CSwayMove.h"
 
 void TestSideSway::OnTestInit()
 {

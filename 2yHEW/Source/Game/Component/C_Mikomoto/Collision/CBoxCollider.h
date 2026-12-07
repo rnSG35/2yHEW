@@ -1,7 +1,7 @@
 ﻿#pragma once
-#include "../../Base/ComponentBase.h"
+#include "Base/ComponentBase.h"
 
-#include "../../../../Framework/Math/MathTypes.h"
+#include "Math/MathTypes.h"
 #include <unordered_set>
 
 class CBoxCollider :

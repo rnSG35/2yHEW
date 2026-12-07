@@ -1,7 +1,7 @@
 ﻿#include "GameObject.h"
 
 #ifdef _DEBUG
-#include "../../../thirdParty/imgui/include/imgui.h"
+#include "imgui/include/imgui.h"
 #endif
 //あとから共通のUpdate()などを追加していく
 

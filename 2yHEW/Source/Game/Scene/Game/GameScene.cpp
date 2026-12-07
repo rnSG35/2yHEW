@@ -1,7 +1,7 @@
 ﻿#include "GameScene.h"
 
-#include "../../../Framework/Input/input.h"
-#include "../../Object/Transform/Transform.h"
+#include "Input/input.h"
+#include "Transform.h"
 
 #include "C_Mikomoto/Collision/CollisionManager.h"
 #include "C_Mikomoto/Sway/CSwayMove.h"

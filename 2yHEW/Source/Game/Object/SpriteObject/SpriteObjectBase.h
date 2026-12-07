@@ -1,12 +1,12 @@
 ﻿#pragma once
 
-#include "../GameObject.h"
+#include "GameObject.h"
 
 #include <memory>
 #include <string>
 
-#include "../../../Framework/Renderer/SpriteRenderer.h"
-#include "../../../Framework/Math/MathTypes.h"
+#include "Renderer/SpriteRenderer.h"
+#include "Math/MathTypes.h"
 
 class Texture;
 

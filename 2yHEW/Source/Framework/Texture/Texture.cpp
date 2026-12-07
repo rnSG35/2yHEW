@@ -1,7 +1,7 @@
 ﻿#include "Texture.h"
 
-#include "../Graphics/Graphics.h"
-#include "../DebugSystem/DebugLog.h"
+#include "Graphics/Graphics.h"
+#include "DebugSystem/DebugLog.h"
 using Microsoft::WRL::ComPtr;
 
 //---------------------------------------------------------

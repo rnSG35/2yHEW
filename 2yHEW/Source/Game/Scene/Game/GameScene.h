@@ -1,5 +1,5 @@
 ﻿#pragma once
-#include "../Base/SceneBase.h"
+#include "Base/SceneBase.h"
 class GameScene :
 	public SceneBase
 {

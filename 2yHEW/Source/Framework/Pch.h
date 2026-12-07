@@ -38,4 +38,4 @@
 #include <algorithm>	//std::stable_sort・std::clamp・std::max	    並べ替えや値の範囲の制限(SceneBase・Camera)
 
 //ほとんど変更する予定がない自作ヘッダファイル
-#include "../Framework/Math/MathTypes.h"   //Float2・Float3・Float4など、フレームワーク共通の数学の型
+#include "Math/MathTypes.h"   //Float2・Float3・Float4など、フレームワーク共通の数学の型

@@ -1,16 +1,16 @@
 ﻿#include "Player.h"
 
-#include "../../../../../Framework/Input/input.h"
+#include "Input/input.h"
 
-#include "../../../Transform/Transform.h"
-#include "../../../../Component/C_Mikomoto/Collision/CBoxCollider.h"
-#include "../../../../Component/C_Mikomoto/RigidBody/CRigidBody.h"
-//#include "../../../../Framework/Math/MathTypes.h"
+#include "Transform.h"
+#include "C_Mikomoto/Collision/CBoxCollider.h"
+#include "C_Mikomoto/RigidBody/CRigidBody.h"
+//#include "Math/MathTypes.h"
 
-#include "../../../../../Framework/DebugSystem/DebugLineRenderer.h"
-#include "../../../../../Framework/DebugSystem/DebugLog.h"
+#include "DebugSystem/DebugLineRenderer.h"
+#include "DebugSystem/DebugLog.h"
 #ifdef _DEBUG
-#include "../../../../../../thirdParty/imgui/include/imgui.h"
+#include "imgui/include/imgui.h"
 #endif
 
 Player::Player()

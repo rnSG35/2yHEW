@@ -1,10 +1,10 @@
 ﻿#include "SpriteRenderer.h"
 
-#include "../Graphics/Graphics.h"
-#include "../Texture/Texture.h"
-#include "../DebugSystem/DebugLineRenderer.h"
+#include "Graphics/Graphics.h"
+#include "Texture/Texture.h"
+#include "DebugSystem/DebugLineRenderer.h"
 
-#include "../DebugSystem/DebugLog.h"
+#include "DebugSystem/DebugLog.h"
 
 #include <numbers>
 #include <d3dcompiler.h>

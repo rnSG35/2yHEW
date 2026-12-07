@@ -1,5 +1,5 @@
 ﻿#pragma once
-#include "../../../Framework/Math/MathTypes.h"
+#include "Math/MathTypes.h"
 
 //位置を管理するコンポーネント、UnityのTransform
 class Transform

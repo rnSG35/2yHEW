@@ -2,10 +2,10 @@
 
 #ifdef _DEBUG
 
-#include "../../../thirdParty/imgui/include/imgui.h"
-#include "../../../thirdParty/imgui/include/imgui_impl_win32.h"
-#include "../../../thirdParty/imgui/include/imgui_impl_dx11.h"
-#include "../DebugSystem/DebugLog.h"
+#include "imgui/include/imgui.h"
+#include "imgui/include/imgui_impl_win32.h"
+#include "imgui/include/imgui_impl_dx11.h"
+#include "DebugSystem/DebugLog.h"
 
 //Imguiのwin32用入力処理
 //imgui_impl_win32.hでは、windows.hとの衝突を避けるために宣言がコメントアウトされている

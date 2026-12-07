@@ -1,14 +1,14 @@
 ﻿#include "SpriteObjectBase.h"
 
-#include "../../../Framework/Renderer/SpriteRenderer.h"
-#include "../../../Framework/Texture/Texture.h"
-#include "../../../Framework/Texture/TextureManager.h"
+#include "Renderer/SpriteRenderer.h"
+#include "Texture/Texture.h"
+#include "Texture/TextureManager.h"
 
-#include "../../Component/ShowObject/CShowObject.h"
-#include "../Transform/Transform.h"
-#include "../../Component/C_Mikomoto/Collision/CBoxCollider.h"
+#include "ShowObject/CShowObject.h"
+#include "Transform.h"
+#include "C_Mikomoto/Collision/CBoxCollider.h"
 
-#include "../../../Framework/DebugSystem/DebugLog.h"
+#include "DebugSystem/DebugLog.h"
 
 //---------------------------------------------------------
 //コンストラクタ

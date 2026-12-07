@@ -1,16 +1,16 @@
 ﻿#include "GameManager.h"
 
-#include "../../Framework/Renderer/SpriteRenderer.h"
-#include "../../Framework/Texture/TextureManager.h"
+#include "Renderer/SpriteRenderer.h"
+#include "Texture/TextureManager.h"
 
-#include "../Scene/Title/TitleScene.h"
-#include "../Scene/Game/GameScene.h"
+#include "Title/TitleScene.h"
+#include "Game/GameScene.h"
 
-#include "../../Framework/DebugSystem/DebugLog.h"
-#include "../../Framework/DebugSystem/DebugLineRenderer.h"
+#include "DebugSystem/DebugLog.h"
+#include "DebugSystem/DebugLineRenderer.h"
 
-#include "../Component/C_Mikomoto/Collision/CollisionManager.h"
-#include "../../Framework/ImGui/DebugGuiManager.h"
+#include "C_Mikomoto/Collision/CollisionManager.h"
+#include "ImGui/DebugGuiManager.h"
 
 //---------------------------------------------------------
 //初期化

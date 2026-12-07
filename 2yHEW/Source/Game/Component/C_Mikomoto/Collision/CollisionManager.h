@@ -1,5 +1,5 @@
 ﻿#pragma once
-#include "../../../../Framework/Math/MathTypes.h"
+#include "Math/MathTypes.h"
 
 #include <vector>
 

@@ -9,8 +9,8 @@ DebugLineRenderer& DebugLineRenderer::GetInstance()
 
 
 #ifdef _DEBUG
-#include "../Loader/ShaderLoader.h"
-#include "../Graphics/Graphics.h"
+#include "Loader/ShaderLoader.h"
+#include "Graphics/Graphics.h"
 #include "DebugLog.h"
 #include <cstring>
 

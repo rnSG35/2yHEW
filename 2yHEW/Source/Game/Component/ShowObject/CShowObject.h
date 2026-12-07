@@ -1,5 +1,5 @@
 ﻿#pragma once
-#include "../Base/ComponentBase.h"
+#include "Base/ComponentBase.h"
 class CShowObject :
 	public ComponentBase
 {

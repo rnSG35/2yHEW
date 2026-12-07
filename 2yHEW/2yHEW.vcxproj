@@ -71,7 +71,7 @@
   </ImportGroup>
   <PropertyGroup Label="UserMacros" />
   <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">
-    <IncludePath>$(PeojectDir)Source\Game\Scene;$(PeojectDir)Source\Game\Object\SpriteObject;$(ProjectDir)Source\Game\Component;$(IncludePath)</IncludePath>
+    <IncludePath>$(ProjectDir)Source\Game\Core;$(ProjectDir)Source\Game\Scene;$(ProjectDir)Source\Game\Object;$(ProjectDir)Source\Game\Object\Transform;$(ProjectDir)Source\Game\Object\SpriteObject;$(ProjectDir)Source\Game\Component;$(ProjectDir)thirdParty;$(ProjctDir)Source\Framework;$(IncludePath)</IncludePath>
   </PropertyGroup>
   <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">
     <ClCompile>

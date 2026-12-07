@@ -1,7 +1,8 @@
 ﻿#include "ShaderLoader.h"
 
-#include "../DebugSystem/DebugLog.h"
+#include "DebugSystem/DebugLog.h"
 
+#include <d3dcompiler.h>
 #pragma comment(lib,"d3dcompiler.lib")
 
 bool ShaderLoader::LoadBlob(const wchar_t* csoPath, const wchar_t* hlslPath, const char* shaderModel, Microsoft::WRL::ComPtr<ID3DBlob>& shaderBlob)

@@ -1,9 +1,9 @@
 ﻿#pragma once
 //コンポーネントを持つ側
-#include "../Component/Base/ComponentBase.h"
-#include "Transform/Transform.h"
+#include "Base/ComponentBase.h"
+#include "Transform.h"
 
-#include "../../Framework/Math/MathTypes.h"
+#include "Math/MathTypes.h"
 #include <memory>
 #include <vector>
 #include <concepts>

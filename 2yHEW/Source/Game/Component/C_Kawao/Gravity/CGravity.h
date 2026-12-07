@@ -1,6 +1,6 @@
 ﻿#pragma once
-#include"../../../../Framework/Math/MathTypes.h"
-#include"../../Base/ComponentBase.h"
+#include"Math/MathTypes.h"
+#include"Base/ComponentBase.h"
 
 //---------------------------------------------------------
 // 重力方向

@@ -1,7 +1,7 @@
 ﻿#pragma once
 
 #include <DirectXMath.h>
-#include "../Math/MathTypes.h"
+#include "Math/MathTypes.h"
 
 //2D用のカメラ
 class Camera

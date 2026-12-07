@@ -1,15 +1,15 @@
 ﻿#include "TestObject.h"
 
-#include "../../../../../Framework/Input/input.h"
+#include "Input/input.h"
 
-#include "../../../../Component/ShowObject/CShowObject.h"
-#include "../../../Transform/Transform.h"
-#include "../../../../Component/C_Mikomoto/Collision/CBoxCollider.h"
+#include "ShowObject/CShowObject.h"
+#include "Transform.h"
+#include "C_Mikomoto/Collision/CBoxCollider.h"
 
-#include "../../../../../Framework/DebugSystem/DebugLog.h"
+#include "DebugSystem/DebugLog.h"
 
 #ifdef _DEBUG
-#include "../../../../../../thirdParty/imgui/include/imgui.h"
+#include "imgui/include/imgui.h"
 #endif
 Test::Test(const Float2& startPosition)
 	: SpriteObjectBase("AppData/Assets/Textures/test.png"), m_startPosition(startPosition)

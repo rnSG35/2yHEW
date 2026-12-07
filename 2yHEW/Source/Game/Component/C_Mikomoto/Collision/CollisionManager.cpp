@@ -1,9 +1,9 @@
 ﻿#include "CollisionManager.h"
 
 #include "CBoxCollider.h"
-#include "../../../Object/Transform/Transform.h"
-#include "../../C_Mikomoto/Rigidbody/CRigidBody.h"
-#include "../../../Object/GameObject.h"
+#include "Transform/Transform.h"
+#include "C_Mikomoto/Rigidbody/CRigidBody.h"
+#include "GameObject.h"
 
 #include <unordered_map>
 #include <unordered_set>

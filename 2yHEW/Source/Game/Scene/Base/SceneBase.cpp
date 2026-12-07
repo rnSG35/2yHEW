@@ -1,12 +1,12 @@
 ﻿#include "SceneBase.h"
 
-#include "../../../Framework/Renderer/SpriteRenderer.h"
-#include "../../Object/Transform/Transform.h"
-#include "../../Component/C_Mikomoto/Collision/CollisionManager.h"
+#include "Renderer/SpriteRenderer.h"
+#include "Transform.h"
+#include "C_Mikomoto/Collision/CollisionManager.h"
 
-#include "../../../Framework/DebugSystem/DebugLineRenderer.h"
-#include "../../../Framework/DebugSystem/DebugLog.h"
-#include "../../../Framework/ImGui/DebugGuiManager.h"
+#include "DebugSystem/DebugLineRenderer.h"
+#include "DebugSystem/DebugLog.h"
+#include "ImGui/DebugGuiManager.h"
 
 namespace
 {
