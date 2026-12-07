@@ -1,7 +1,7 @@
 ﻿#pragma once
-#include "../Base/ComponentBase.h"
-#include "../k_Gravity/CGravity.h"
-#include "../../../Framework/Math/MathTypes.h"
+#include "../../Base/ComponentBase.h"
+#include "../../U_Kawao/Gravity/CGravity.h"
+#include "../../../../Framework/Math/MathTypes.h"
 
 class CRigidBody :
     public ComponentBase

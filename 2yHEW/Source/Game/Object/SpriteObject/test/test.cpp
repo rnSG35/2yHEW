@@ -4,7 +4,7 @@
 
 #include "../../../Component/ShowObject/CShowObject.h"
 #include "../../Transform/Transform.h"
-#include "../../../Component/H_Collision/CBoxCollider.h"
+#include "../../../Component/U_Mikomoto/Collision/CBoxCollider.h"
 
 #include "../../../../Framework/DebugSystem/DebugLog.h"
 

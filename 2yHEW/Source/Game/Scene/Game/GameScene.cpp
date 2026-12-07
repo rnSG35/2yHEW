@@ -2,7 +2,7 @@
 
 #include "../../../Framework/Input/input.h"
 #include "../../Object/Transform/Transform.h"
-#include "../../Component/H_Collision/CollisionManager.h"
+#include "../../Component/U_Mikomoto/Collision/CollisionManager.h"
 
 #include "../../Object/SpriteObject/test/test.h"
 #include "../../Object/SpriteObject/player/Player.h"

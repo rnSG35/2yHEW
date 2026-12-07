@@ -1,10 +1,10 @@
 ﻿#include "CBoxCollider.h"
 
 #include "CollisionManager.h"
-#include "../../Object/Transform/Transform.h"
-#include "../..//Object/GameObject.h"
-#include "../../../Framework/DebugSystem/DebugLog.h"
-#include "../../../Framework/DebugSystem/DebugLineRenderer.h"
+#include "../../../Object/Transform/Transform.h"
+#include "../../../Object/GameObject.h"
+#include "../../../../Framework/DebugSystem/DebugLog.h"
+#include "../../../../Framework/DebugSystem/DebugLineRenderer.h"
 
 namespace
 {

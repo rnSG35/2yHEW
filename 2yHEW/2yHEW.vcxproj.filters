@@ -96,19 +96,19 @@
     <ClCompile Include="Source\Framework\Camera\Camera.cpp">
       <Filter>ソース ファイル</Filter>
     </ClCompile>
-    <ClCompile Include="Source\Game\Component\k_Gravity\CGravity.cpp">
+    <ClCompile Include="Source\Game\Component\U_Kawao\Gravity\CGravity.cpp">
       <Filter>ソース ファイル</Filter>
     </ClCompile>
-    <ClCompile Include="Source\Game\Component\H_Collision\CBoxCollider.cpp">
+    <ClCompile Include="Source\Game\Component\U_Mikomoto\Collision\CBoxCollider.cpp">
       <Filter>ソース ファイル</Filter>
     </ClCompile>
-    <ClCompile Include="Source\Game\Component\H_Collision\CollisionManager.cpp">
+    <ClCompile Include="Source\Game\Component\U_Mikomoto\Collision\CollisionManager.cpp">
       <Filter>ソース ファイル</Filter>
     </ClCompile>
     <ClCompile Include="Source\Game\Object\SpriteObject\Ground\Ground.cpp">
       <Filter>ソース ファイル</Filter>
     </ClCompile>
-    <ClCompile Include="Source\Game\Component\H_RigidBody\CRigidBody.cpp">
+    <ClCompile Include="Source\Game\Component\U_Mikomoto\Rigidbody\CRigidBody.cpp">
       <Filter>ソース ファイル</Filter>
     </ClCompile>
     <ClCompile Include="Source\Framework\Loader\ShaderLoader.cpp">
@@ -203,19 +203,19 @@
     <ClInclude Include="Source\Framework\Camera\Camera.h">
       <Filter>ヘッダー ファイル</Filter>
     </ClInclude>
-    <ClInclude Include="Source\Game\Component\k_Gravity\CGravity.h">
+    <ClInclude Include="Source\Game\Component\U_Kawao\Gravity\CGravity.h">
       <Filter>ヘッダー ファイル</Filter>
     </ClInclude>
-    <ClInclude Include="Source\Game\Component\H_Collision\CBoxCollider.h">
+    <ClInclude Include="Source\Game\Component\U_Mikomoto\Collision\CBoxCollider.h">
       <Filter>ヘッダー ファイル</Filter>
     </ClInclude>
-    <ClInclude Include="Source\Game\Component\H_Collision\CollisionManager.h">
+    <ClInclude Include="Source\Game\Component\U_Mikomoto\Collision\CollisionManager.h">
       <Filter>ヘッダー ファイル</Filter>
     </ClInclude>
     <ClInclude Include="Source\Game\Object\SpriteObject\Ground\Ground.h">
       <Filter>ヘッダー ファイル</Filter>
     </ClInclude>
-    <ClInclude Include="Source\Game\Component\H_RigidBody\CRigidBody.h">
+    <ClInclude Include="Source\Game\Component\U_Mikomoto\Rigidbody\CRigidBody.h">
       <Filter>ヘッダー ファイル</Filter>
     </ClInclude>
     <ClInclude Include="Source\Framework\Loader\ShaderLoader.h">

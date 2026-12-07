@@ -1,15 +1,15 @@
 ﻿#include "CollisionManager.h"
 
 #include "CBoxCollider.h"
-#include "../../Object/Transform/Transform.h"
-#include "../H_Rigidbody/CRigidBody.h"
-#include "../../Object/GameObject.h"
+#include "../../../Object/Transform/Transform.h"
+#include "../../U_Mikomoto/Rigidbody/CRigidBody.h"
+#include "../../../Object/GameObject.h"
 
 #include <unordered_map>
 #include <unordered_set>
 
 #ifdef _DEBUG
-#include "../../../../thirdParty/imgui/include/imgui.h"
+#include "../../../../../thirdParty/imgui/include/imgui.h"
 #endif
 
 namespace

@@ -3,8 +3,8 @@
 #include "../../../../Framework/Input/input.h"
 
 #include "../../Transform/Transform.h"
-#include "../../../Component/H_Collision/CBoxCollider.h"
-#include "../../../Component/H_RigidBody/CRigidBody.h"
+#include "../../../Component/U_Mikomoto/Collision/CBoxCollider.h"
+#include "../../../Component/U_Mikomoto/RigidBody/CRigidBody.h"
 //#include "../../../../Framework/Math/MathTypes.h"
 
 #include "../../../../Framework/DebugSystem/DebugLineRenderer.h"
