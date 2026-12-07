@@ -5,3 +5,4 @@
 [FilePath：Source\Game\Object\SpriteObject\Player\Player.cpp：Line96]Playerが何かに当たった
 [FilePath：Source\Game\Object\SpriteObject\Player\Player.cpp：Line96]Playerが何かに当たった
 [FilePath：Source\Game\Object\SpriteObject\Player\Player.cpp：Line96]Playerが何かに当たった
+[FilePath：Source\Game\Object\SpriteObject\Player\Player.cpp：Line96]Playerが何かに当たった

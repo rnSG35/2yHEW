@@ -1,6 +1,6 @@
 ﻿#pragma once
 #include "../../Base/ComponentBase.h"
-#include "../../U_Kawao/Gravity/CGravity.h"
+#include "../../C_Kawao/Gravity/CGravity.h"
 #include "../../../../Framework/Math/MathTypes.h"
 
 class CRigidBody :

@@ -2,7 +2,7 @@
 
 #include "CBoxCollider.h"
 #include "../../../Object/Transform/Transform.h"
-#include "../../U_Mikomoto/Rigidbody/CRigidBody.h"
+#include "../../C_Mikomoto/Rigidbody/CRigidBody.h"
 #include "../../../Object/GameObject.h"
 
 #include <unordered_map>
