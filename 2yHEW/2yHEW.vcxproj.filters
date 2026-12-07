@@ -48,7 +48,7 @@
     <ClCompile Include="Source\Game\Object\SpriteObject\SpriteObjectBase.cpp">
       <Filter>ソース ファイル</Filter>
     </ClCompile>
-    <ClCompile Include="Source\Game\Object\SpriteObject\O_Mikomoto\Test\Test.cpp">
+    <ClCompile Include="Source\Game\Object\SpriteObject\O_Mikomoto\Test\TestObject.cpp">
       <Filter>ソース ファイル</Filter>
     </ClCompile>
     <ClCompile Include="Source\Framework\Loader\TextureLoader.cpp">
@@ -161,7 +161,7 @@
     <ClInclude Include="Source\Game\Object\SpriteObject\SpriteObjectBase.h">
       <Filter>ヘッダー ファイル</Filter>
     </ClInclude>
-    <ClInclude Include="Source\Game\Object\SpriteObject\O_Mikomoto\Test\Test.h">
+    <ClInclude Include="Source\Game\Object\SpriteObject\O_Mikomoto\Test\TestObject.h">
       <Filter>ヘッダー ファイル</Filter>
     </ClInclude>
     <ClInclude Include="Source\Framework\Loader\TextureLoader.h">

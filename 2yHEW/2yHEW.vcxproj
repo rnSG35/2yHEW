@@ -71,8 +71,7 @@
   </ImportGroup>
   <PropertyGroup Label="UserMacros" />
   <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">
-    <IncludePath>
-    </IncludePath>
+    <IncludePath>$(PeojectDir)Source\Game\Scene;$(PeojectDir)Source\Game\Object\SpriteObject;$(ProjectDir)Source\Game\Component;$(IncludePath)</IncludePath>
   </PropertyGroup>
   <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">
     <ClCompile>
@@ -175,7 +174,7 @@
     <ClCompile Include="Source\Game\Object\SpriteObject\O_Mikomoto\Player\Player.cpp" />
     <ClCompile Include="Source\main.cpp" />
     <ClCompile Include="Source\Game\Object\SpriteObject\SpriteObjectBase.cpp" />
-    <ClCompile Include="Source\Game\Object\SpriteObject\O_Mikomoto\Test\Test.cpp" />
+    <ClCompile Include="Source\Game\Object\SpriteObject\O_Mikomoto\Test\TestObject.cpp" />
     <ClCompile Include="Source\Framework\Renderer\SpriteRenderer.cpp" />
     <ClCompile Include="Source\Game\Object\SpriteObject\O_Mikomoto\Test\Next\TestSideSway.cpp" />
     <ClCompile Include="Source\Game\Object\SpriteObject\O_Mikomoto\Test\Next\TestVerticalSway.cpp" />
@@ -215,7 +214,7 @@
     <ClInclude Include="Source\Game\Core\GameManager.h" />
     <ClInclude Include="Source\Game\Object\SpriteObject\O_Mikomoto\Player\Player.h" />
     <ClInclude Include="Source\Game\Object\SpriteObject\SpriteObjectBase.h" />
-    <ClInclude Include="Source\Game\Object\SpriteObject\O_Mikomoto\Test\Test.h" />
+    <ClInclude Include="Source\Game\Object\SpriteObject\O_Mikomoto\Test\TestObject.h" />
     <ClInclude Include="Source\Framework\Renderer\SpriteRenderer.h" />
     <ClInclude Include="Source\Game\Object\SpriteObject\O_Mikomoto\Test\Next\TestSideSway.h" />
     <ClInclude Include="Source\Game\Object\SpriteObject\O_Mikomoto\Test\Next\TestVerticalSway.h" />
