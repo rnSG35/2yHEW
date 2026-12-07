@@ -12,7 +12,7 @@ DebugGuiManager& DebugGuiManager::GetInstance()
 
 #ifdef _DEBUG
 
-#include "../../../thirdParty/imgui/include/imgui.h"
+#include "imgui/include/imgui.h"
 #include <algorithm> //std::erase_if
 
 //---------------------------------------------------------
