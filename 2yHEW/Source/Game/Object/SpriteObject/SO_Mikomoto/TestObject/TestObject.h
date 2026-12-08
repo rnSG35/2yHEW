@@ -3,11 +3,11 @@
 
 class CShowObject;
 
-class Test : public SpriteObjectBase
+class TestObject : public SpriteObjectBase
 {
 public:
-	Test(const Float2& startPosition);
-	~Test() override = default;
+	TestObject(const Float2& startPosition);
+	~TestObject() override = default;
 
 protected:
 	/// <summary>
