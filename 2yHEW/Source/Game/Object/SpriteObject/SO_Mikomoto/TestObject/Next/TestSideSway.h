@@ -1,11 +1,10 @@
 ﻿#pragma once
 #include "../TestObject.h"
-class TestSideSway :
-    public Test
+class TestSideSway : public TestObject
 {
 public:
-    TestSideSway(const Float2& startPosition) : Test(startPosition) {}
+	TestSideSway(const Float2& startPosition) : TestObject(startPosition) {}
 
 protected:
-    void OnTestInit() override;
+	void OnTestInit() override;
 };

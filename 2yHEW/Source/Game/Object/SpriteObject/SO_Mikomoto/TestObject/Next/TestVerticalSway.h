@@ -4,10 +4,10 @@
 //---------------------------------------------------------
 //上下に揺れるTest
 //---------------------------------------------------------
-class TestVerticalSway : public Test
+class TestVerticalSway : public TestObject
 {
 public:
-	TestVerticalSway(const Float2& startPosition) : Test(startPosition) {}
+	TestVerticalSway(const Float2& startPosition) : TestObject(startPosition) {}
 
 protected:
 	void OnTestInit() override;

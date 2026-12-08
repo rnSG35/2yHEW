@@ -10,8 +10,7 @@
 
 class Texture;
 
-class SpriteObjectBase :
-	public GameObject
+class SpriteObjectBase : public GameObject
 {
 public:
 	/// <summary>

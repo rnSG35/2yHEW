@@ -3,8 +3,7 @@
 
 class CShowObject;
 
-class Test :
-	public SpriteObjectBase
+class Test : public SpriteObjectBase
 {
 public:
 	Test(const Float2& startPosition);

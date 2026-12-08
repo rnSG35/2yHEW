@@ -1,7 +1,6 @@
 ﻿#pragma once
 #include "Base/ComponentBase.h"
-class CShowObject :
-	public ComponentBase
+class CShowObject : public ComponentBase
 {
 public:
 	CShowObject() = default;

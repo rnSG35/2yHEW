@@ -22,7 +22,7 @@ enum class eGravityDirection
 // 現在の重力方向と重力の強さを管理し、
 // プレイヤーの速度へ重力を加える
 //---------------------------------------------------------
-class CGravity: public ComponentBase
+class CGravity : public ComponentBase
 {
 public:
 
@@ -78,7 +78,7 @@ public:
 		float deltaTime) const;
 
 	//衝突判定用
-	Float2 GetGravityVector() const;  
+	Float2 GetGravityVector() const;
 
 private:
 

@@ -5,8 +5,7 @@ class CRigidBody;
 
 class CGravity;
 
-class Player :
-	public SpriteObjectBase
+class Player : public SpriteObjectBase
 {
 public:
 	Player();

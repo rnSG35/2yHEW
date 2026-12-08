@@ -11,14 +11,14 @@
 #ifdef _DEBUG
 #include "imgui/include/imgui.h"
 #endif
-Test::Test(const Float2& startPosition)
+TestObject::TestObject(const Float2& startPosition)
 	: SpriteObjectBase("AppData/Assets/Textures/test.png"), m_startPosition(startPosition)
 {}
 
 //---------------------------------------------------------
 //全種類共通の初期化処理
 //---------------------------------------------------------
-void Test::OnInit()
+void TestObject::OnInit()
 {
 	SetName("Test");
 	SetDebugGuiVisible(true);
@@ -42,7 +42,7 @@ void Test::OnInit()
 	OnTestInit();
 }
 
-void Test::OnUpdate()
+void TestObject::OnUpdate()
 {
 
 	//if (m_pInput && m_pInput->GetKeyTrigger(VK_SPACE))
@@ -60,18 +60,18 @@ void Test::OnUpdate()
 	}
 }
 
-void Test::OnDraw()
+void TestObject::OnDraw()
 {
 
 
 }
 
-void Test::OnUnInit()
+void TestObject::OnUnInit()
 {
 	m_pShowComponent = nullptr;
 }
 
-void Test::OnDebugGui()
+void TestObject::OnDebugGui()
 {
 
 #ifdef _DEBUG	//デバッグ用画面
