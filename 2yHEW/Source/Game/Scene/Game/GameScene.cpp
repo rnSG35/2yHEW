@@ -19,7 +19,7 @@ bool GameScene::Init()
 	//DebugLogWrite("GameScene初期化 / GameScene Init");
 
 	//追加した順番に描画される(後の者が手前)
-	AddGameObject<Test>(Float2(0.0f,200.0f));
+	AddGameObject<TestObject>(Float2(0.0f,200.0f));
 	AddGameObject<TestSideSway>(Float2(-400.0f, 200.0f));
 	AddGameObject<TestVerticalSway>(Float2(400.0f, 200.0f));
 	TestSideSway* pSpecialTest = AddGameObject<TestSideSway>(Float2(0.0f, -100.0f));
