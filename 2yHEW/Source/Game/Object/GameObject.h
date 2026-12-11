@@ -237,3 +237,11 @@ private:
 	//デバッグ用のウィンドウを表示するかどうか
 	bool m_isDebugGuiVisible = false;
 };
+
+//ComponentBase::GetComponent()の中身
+//GameObjectの中身が分かった後でないと書けないため、ここに書く
+template<class T>
+std::shared_ptr<T> ComponentBase::GetComponent() const
+{
+	return m_pOwner ? m_pOwner->GetComponent<T>() : nullptr;
+}
