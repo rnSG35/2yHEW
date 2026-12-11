@@ -1,8 +1,5 @@
 ﻿#pragma once
 #include "Base/SceneBase.h"
-
-class TestObject;
-
 class GameScene : public SceneBase
 {
 public:
@@ -32,8 +29,5 @@ public:
 
 private:
 	GameObject* m_pPlayer = nullptr;
-
-	//TestObject
-	//解放はSceneBaseの配列が行うので、参照するだけ
-	TestObject* m_pTestObject = nullptr;
+	GameObject* m_pTestObject = nullptr;
 };

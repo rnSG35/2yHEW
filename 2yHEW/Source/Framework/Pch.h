@@ -5,6 +5,7 @@
 //自作ヘッダーは基本的にb入れないこと
 
 //Windows
+#define _CRT_SECURE_NO_WARNINGS
 #define WIN32_LEAN_AND_MEAN	//Windows.hの使わない部分を省いて軽くする
 #define NOMINMAX	//min・maxマクロがstd::minなどとぶつかるのを防ぐ
 #include <Windows.h>//HWND・MSG・PeekMessageなど、ウィンドウとメッセージの処理(Window・Application)

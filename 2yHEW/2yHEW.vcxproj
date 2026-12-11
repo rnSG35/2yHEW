@@ -142,13 +142,17 @@
     </Link>
   </ItemDefinitionGroup>
   <ItemGroup>
+    <ClCompile Include="Source\Game\Component\Camera\CCameraZoom.cpp" />
+    <ClCompile Include="Source\Game\Component\Camera\CCameraShake.cpp" />
+    <ClCompile Include="Source\Game\Component\Camera\CCameraFollow.cpp" />
+    <ClCompile Include="Source\Game\Component\Camera\CCamera.cpp" />
     <ClCompile Include="Source\Game\Component\C_Mikomoto\Sway\CSwayMove.cpp" />
     <ClCompile Include="Source\Framework\ImGui\DebugGuiManager.cpp" />
     <ClCompile Include="Source\Framework\DebugSystem\DebugLineRenderer.cpp" />
     <ClCompile Include="Source\Framework\Loader\ShaderLoader.cpp" />
     <ClCompile Include="Source\Game\Component\C_Mikomoto\Rigidbody\CRigidBody.cpp" />
     <ClCompile Include="Source\Game\Object\SpriteObject\SO_Mikomoto\Ground\Ground.cpp" />
-    <ClCompile Include="Source\Framework\Camera\Camera.cpp" />
+    <ClCompile Include="Source\Framework\Camera\CameraObject.cpp" />
     <ClCompile Include="Source\Game\Component\C_Mikomoto\Collision\CBoxCollider.cpp" />
     <ClCompile Include="Source\Game\Component\C_Mikomoto\Collision\CollisionManager.cpp" />
     <ClCompile Include="Source\Game\Component\C_Kawao\Gravity\CGravity.cpp" />
@@ -185,13 +189,17 @@
     <ClCompile Include="Source\Game\Scene\Title\TitleScene.cpp" />
   </ItemGroup>
   <ItemGroup>
+    <ClInclude Include="Source\Game\Component\Camera\CCameraZoom.h" />
+    <ClInclude Include="Source\Game\Component\Camera\CCameraShake.h" />
+    <ClInclude Include="Source\Game\Component\Camera\CCameraFollow.h" />
+    <ClInclude Include="Source\Game\Component\Camera\CCamera.h" />
     <ClInclude Include="Source\Game\Component\C_Mikomoto\Sway\CSwayMove.h" />
     <ClInclude Include="Source\Framework\ImGui\DebugGuiManager.h" />
     <ClInclude Include="Source\Framework\DebugSystem\DebugLineRenderer.h" />
     <ClInclude Include="Source\Framework\Loader\ShaderLoader.h" />
     <ClInclude Include="Source\Game\Component\C_Mikomoto\Rigidbody\CRigidBody.h" />
     <ClInclude Include="Source\Game\Object\SpriteObject\SO_Mikomoto\Ground\Ground.h" />
-    <ClInclude Include="Source\Framework\Camera\Camera.h" />
+    <ClInclude Include="Source\Framework\Camera\CameraObject.h" />
     <ClInclude Include="Source\Framework\Math\MathTypes.h" />
     <ClInclude Include="Source\Game\Component\C_Mikomoto\Collision\CBoxCollider.h" />
     <ClInclude Include="Source\Game\Component\C_Mikomoto\Collision\CollisionManager.h" />

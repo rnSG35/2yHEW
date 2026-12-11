@@ -1,5 +1,5 @@
 ﻿#undef UNICODE
-#define _CRT_SECURE_NO_WARNINGS
+
 #include "Pch.h"
 #include "Framework/Application/Application.h"
 //#include <combaseapi.h>
@@ -13,8 +13,6 @@ extern "C" {
 extern "C" {
 	__declspec(dllexport) int AmdPowerXpressRequestHighPerformance = 1;
 }
-
-
 
 #ifdef _DEBUG
 static const int WINDOW_WIDTH = 1280;

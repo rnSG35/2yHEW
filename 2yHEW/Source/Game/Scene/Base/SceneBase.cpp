@@ -2,12 +2,16 @@
 #include "SceneBase.h"
 
 #include "Renderer/SpriteRenderer.h"
-#include "Transform.h"
+#include "Transform/Transform.h"
 #include "C_Mikomoto/Collision/CollisionManager.h"
+#include "Camera/CameraObject.h"
+#include <DirectXMath.h>
 
 #include "DebugSystem/DebugLineRenderer.h"
 #include "DebugSystem/DebugLog.h"
 #include "ImGui/DebugGuiManager.h"
+
+using namespace DirectX;
 
 namespace
 {
@@ -25,7 +29,7 @@ namespace
 SceneBase::SceneBase(eScene sceneType, const wchar_t* sceneName, Input& input) : m_input(input), m_sceneType(sceneType), m_sceneName(sceneName)
 {
 	//カメラに移す範囲を、画面の大きさに合わせる
-	m_camera.SetViewSize(
+	m_pMainCamera = AddGameObject<CameraObject>(
 		static_cast<float>(SpriteRenderer::GetInstance().GetScreenWidth()),
 		static_cast<float>(SpriteRenderer::GetInstance().GetScreenHeight()));
 }
@@ -58,6 +62,12 @@ void SceneBase::UpdateGameObjects()
 
 	//全員が動いた後に当たり判定をする
 	CollisionManager::GetInstance().CheckCollisions();
+
+	//押し戻しが終わった後にカメラなどを動かす
+	for (auto& gameObject : m_gameObjects)
+	{
+		gameObject->LateUpdate();
+	}
 }
 
 //---------------------------------------------------------
@@ -66,7 +76,10 @@ void SceneBase::UpdateGameObjects()
 void SceneBase::DrawGameObjects()
 {
 	//このシーンのカメラで描画する
-	SpriteRenderer::GetInstance().SetViewProjection(m_camera.GetViewProjectionMatrix());
+	//SpriteRenderer::GetInstance().SetViewProjection(m_camera.GetViewProjectionMatrix());
+		//このシーンのカメラで描画する
+	const XMMATRIX viewProjection = m_pMainCamera->GetViewProjectionMatrix();
+	SpriteRenderer::GetInstance().SetViewProjection(viewProjection);
 
 	m_drawObjects.clear();
 
@@ -94,7 +107,8 @@ void SceneBase::DrawGameObjects()
 	//当たり判定の枠を作る
 	CollisionManager::GetInstance().DrawDebug();
 
-	DebugLineRenderer::GetInstance().Render(m_camera.GetViewProjectionMatrix());
+	//DebugLineRenderer::GetInstance().Render(m_camera.GetViewProjectionMatrix());
+	DebugLineRenderer::GetInstance().Render(viewProjection);
 
 	//デバッグ用の画面を表示する
 	DebugGuiManager::GetInstance().Render();
@@ -114,6 +128,8 @@ void SceneBase::UnInit()
 	{
 		gameObject->UnInitialize();
 	}
+
+	m_pMainCamera = nullptr;
 
 	//配列を空にしてオブジェクトを解放
 	m_gameObjects.clear();

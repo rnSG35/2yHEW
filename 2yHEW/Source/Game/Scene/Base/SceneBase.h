@@ -1,6 +1,6 @@
 ﻿#pragma once
 #include "GameObject.h"
-#include "Camera/Camera.h"
+//#include "Camera/Camera.h"
 
 #include <memory>
 #include <vector>
@@ -8,6 +8,7 @@
 #include <algorithm>
 
 class Input;
+class CameraObject;
 
 /// <summary>
 /// シーンの種類
@@ -77,7 +78,7 @@ protected:
 
 	//このシーンのカメラ
 	//シーンごとに移し方が違うため、シーンに持たせる
-	Camera m_camera;
+	CameraObject* m_pMainCamera;
 
 	//ゲーム終了を依頼
 	//依頼するだけ、実際はUpdate()が終わったあとにApplicationがやる

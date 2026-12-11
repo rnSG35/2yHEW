@@ -3,32 +3,34 @@
 
 #include "Input/input.h"
 #include "Transform.h"
-
 #include "C_Mikomoto/Collision/CollisionManager.h"
 #include "C_Mikomoto/Sway/CSwayMove.h"
+
+#include "Camera/CameraObject.h"
 #include "SO_Mikomoto/TestObject/Next/TestSideSway.h"
 #include "SO_Mikomoto/TestObject/Next/TestVerticalSway.h"
 #include "SO_Mikomoto/Player/Player.h"
 #include "SO_Mikomoto/Ground/Ground.h"
-#include "SO_Mikomoto/TestObject/TestObject.h"
 
 //---------------------------------------------------------
 //初期化
 //---------------------------------------------------------
 bool GameScene::Init()
 {
-	//GameSceneの初期化が通っているか確認
-	//DebugLogWrite("GameScene初期化 / GameScene Init");
-
 	//追加した順番に描画される(後の者が手前)
-	m_pTestObject = AddGameObject<TestObject>(Float2(0.0f,200.0f));
-	AddGameObject<TestSideSway>(Float2(-400.0f, 200.0f));
+		//追加した順番に描画される(後の者が手前)
+	AddGameObject<TestObject>(Float2(0.0f, 200.0f));
+	m_pTestObject = AddGameObject<TestSideSway>(Float2(-400.0f, 200.0f));
 	AddGameObject<TestVerticalSway>(Float2(400.0f, 200.0f));
 	TestSideSway* pSpecialTest = AddGameObject<TestSideSway>(Float2(0.0f, -100.0f));
 	pSpecialTest->AddComponent<CSwayMove>(eSwayAxis::VERTICAL, 50.0f, 6.0f);
 
 	m_pPlayer = AddGameObject<Player>();
+
 	AddGameObject<Ground>();
+
+	m_pMainCamera->Follow(m_pPlayer, 0.1f);
+
 	return InitGameObjects();
 }
 
@@ -40,16 +42,23 @@ void GameScene::Update()
 	UpdateGameObjects();
 
 	//---------------------------------------------------------
-	//カメラにプレイヤーを追わせる
-	//
-	//0.1は「1フレームで残りの距離の1割だけ近づく」という意味
-	//すぐ追いつくより、少し遅れて追う方が画面の動きが滑らかに見える
+	//カメラの確認用(キーは仮)
 	//---------------------------------------------------------
-	if (m_pPlayer)
-	{
-			const Float3& playerPosition = m_pPlayer->GetTransform().GetPosition();
-			m_camera.Follow(Float2(playerPosition.x, playerPosition.y), 0.1f);
-	}
+	//1：追跡解除 / 2：追跡再開
+	if (m_input.GetKeyTrigger('1')) { m_pMainCamera->Unfollow(2.0f); }
+	if (m_input.GetKeyTrigger('2')) { m_pMainCamera->Follow(m_pPlayer, 0.1f); }
+
+	//3：ゆっくりズームイン / 4：ゆっくりズームアウト
+	if (m_input.GetKeyTrigger('3')) { m_pMainCamera->ZoomIn(0.01f, 1.25f); }
+	if (m_input.GetKeyTrigger('4')) { m_pMainCamera->ZoomOut(0.01f, 0.5f); }
+
+	//5：90度回す / 6：元の向きに戻す
+	if (m_input.GetKeyTrigger('5')) { m_pMainCamera->SetCameraRotation(+90.0f); }
+	if (m_input.GetKeyTrigger('6')) { m_pMainCamera->SetCameraRotation(0.0f); }
+	//7：揺らす(強さ20ピクセル、30フレーム)
+	if (m_input.GetKeyTrigger('7')) { m_pMainCamera->Shake(5.0f, 30); }
+
+	if (m_input.GetKeyTrigger('8')) { m_pMainCamera->Follow(m_pTestObject, 0.5f); }
 
 	//エンターキーでタイトルに戻る
 	if (m_input.GetKeyTrigger(VK_O))

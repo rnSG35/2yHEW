@@ -153,6 +153,25 @@ public:
 	}
 
 	/// <summary>
+	/// 全員のUpdate()と当たり判定が終わった後の更新
+	/// </summary>
+	virtual void LateUpdate() { LateUpdateComponents(); }
+
+	/// <summary>
+	/// 有効なコンポーネントのLateUpdate()をまとめて呼ぶ
+	/// </summary>
+	void LateUpdateComponents()
+	{
+		for (const auto& component : m_components)
+		{
+			if (component->IsEnabled())
+			{
+				component->LateUpdate();
+			}
+		}
+	}
+
+	/// <summary>
 	/// 名前を設定する
 	/// </summary>
 	/// <param name="name">string型、デバッグ画面やログで、オブジェクトを見分けるための名前</param>
@@ -218,8 +237,3 @@ private:
 	//デバッグ用のウィンドウを表示するかどうか
 	bool m_isDebugGuiVisible = false;
 };
-
-template<class T>std::shared_ptr<T> ComponentBase::GetComponent() const
-{
-	return m_pOwner ? m_pOwner->GetComponent<T>() : nullptr;
-}
