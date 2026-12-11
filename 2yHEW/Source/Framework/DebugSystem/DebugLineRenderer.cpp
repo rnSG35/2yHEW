@@ -1,4 +1,5 @@
-﻿#include "DebugLineRenderer.h"
+﻿#include "Pch.h"
+#include "DebugLineRenderer.h"
 
 DebugLineRenderer& DebugLineRenderer::GetInstance()
 {

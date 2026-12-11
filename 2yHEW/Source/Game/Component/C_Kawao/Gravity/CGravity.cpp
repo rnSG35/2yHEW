@@ -1,4 +1,5 @@
-﻿#include "CGravity.h"
+﻿#include "Pch.h"
+#include "CGravity.h"
 //#include "CGravityDirectionChanger.h"
 
 //---------------------------------------------------------

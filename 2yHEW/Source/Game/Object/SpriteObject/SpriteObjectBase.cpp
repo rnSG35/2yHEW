@@ -1,4 +1,5 @@
-﻿#include "SpriteObjectBase.h"
+﻿#include "Pch.h"
+#include "SpriteObjectBase.h"
 
 #include "Renderer/SpriteRenderer.h"
 #include "Texture/Texture.h"

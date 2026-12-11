@@ -1,4 +1,5 @@
-﻿#include "Graphics.h"
+﻿#include "Pch.h"
+#include "Graphics.h"
 
 #include "DebugSystem/DebugLog.h"
 

@@ -1,4 +1,5 @@
-﻿#include "Texture.h"
+﻿#include "Pch.h"
+#include "Texture.h"
 
 #include "Graphics/Graphics.h"
 #include "DebugSystem/DebugLog.h"

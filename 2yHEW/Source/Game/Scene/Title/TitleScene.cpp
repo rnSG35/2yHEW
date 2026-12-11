@@ -1,4 +1,5 @@
-﻿#include "TitleScene.h"
+﻿#include "Pch.h"
+#include "TitleScene.h"
 
 #include "Input/input.h"
 

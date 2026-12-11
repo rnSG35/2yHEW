@@ -1,7 +1,6 @@
-﻿#include "DebugLog.h"
+﻿#include "Pch.h"
+#include "DebugLog.h"
 #ifdef _DEBUG
-
-#include "Pch.h"
 
 namespace
 {

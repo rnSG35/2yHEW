@@ -1,4 +1,5 @@
-﻿#include "GameObject.h"
+﻿#include "Pch.h"
+#include "GameObject.h"
 
 #ifdef _DEBUG
 #include "imgui/include/imgui.h"

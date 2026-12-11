@@ -1,4 +1,5 @@
-﻿#include "FpsManager.h"
+﻿#include "Pch.h"
+#include "FpsManager.h"
 
 //---------------------------------------------------------
 //コンストラクタ

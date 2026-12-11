@@ -1,4 +1,5 @@
-﻿#include "Input.h"
+﻿#include "Pch.h"
+#include "Input.h"
 
 //コンストラクタ
 Input::Input()

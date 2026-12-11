@@ -1,4 +1,5 @@
-﻿#include "CRigidBody.h"
+﻿#include "Pch.h"
+#include "CRigidBody.h"
 #include "Transform/Transform.h"
 
 #include "DebugSystem/DebugLog.h"

@@ -1,6 +1,6 @@
 ﻿#undef UNICODE
 #define _CRT_SECURE_NO_WARNINGS
-
+#include "Pch.h"
 #include "Framework/Application/Application.h"
 //#include <combaseapi.h>
 #include "../Source/Framework/DebugSystem/DebugLog.h"

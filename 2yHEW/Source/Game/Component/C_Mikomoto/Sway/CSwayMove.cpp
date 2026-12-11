@@ -1,4 +1,5 @@
-﻿#include "CSwayMove.h"
+﻿#include "Pch.h"
+#include "CSwayMove.h"
 
 #include "GameObject.h"
 #include <cmath>

@@ -1,4 +1,5 @@
-﻿#include "SceneBase.h"
+﻿#include "Pch.h"
+#include "SceneBase.h"
 
 #include "Renderer/SpriteRenderer.h"
 #include "Transform.h"

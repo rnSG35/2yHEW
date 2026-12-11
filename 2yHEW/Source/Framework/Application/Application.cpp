@@ -1,4 +1,5 @@
-﻿#include "Application.h"
+﻿#include "Pch.h"
+#include "Application.h"
 #include "FpsManager.h"
 #include "Graphics/Graphics.h"
 #include "GameManager.h"

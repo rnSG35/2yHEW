@@ -1,4 +1,5 @@
-﻿#include "CShowObject.h"
+﻿#include "Pch.h"
+#include "CShowObject.h"
 
 //---------------------------------------------------------
 //表示

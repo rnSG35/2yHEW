@@ -1,4 +1,5 @@
-﻿#include "TestObject.h"
+﻿#include "Pch.h"
+#include "TestObject.h"
 
 #include "Input/input.h"
 

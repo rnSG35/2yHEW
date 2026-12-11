@@ -1,4 +1,5 @@
-﻿#include "GameScene.h"
+﻿#include "Pch.h"
+#include "GameScene.h"
 
 #include "Input/input.h"
 #include "Transform.h"

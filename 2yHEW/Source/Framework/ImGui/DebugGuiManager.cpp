@@ -1,4 +1,5 @@
-﻿#include "DebugGuiManager.h"
+﻿#include "Pch.h"
+#include "DebugGuiManager.h"
 
 //---------------------------------------------------------
 //シングルトン取得(DebugでもReleaseでも使う)

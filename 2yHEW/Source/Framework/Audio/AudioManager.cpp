@@ -1,4 +1,5 @@
-﻿#include "AudioManager.h"
+﻿#include "Pch.h"
+#include "AudioManager.h"
 
 #ifdef _XBOX //Big-Endian
 #define fourccRIFF 'RIFF'

@@ -1,4 +1,5 @@
-﻿#include "ComponentBase.h"
+﻿#include "Pch.h"
+#include "ComponentBase.h"
 #include "GameObject.h"
 
 //---------------------------------------------------------

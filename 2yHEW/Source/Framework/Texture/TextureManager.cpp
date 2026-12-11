@@ -1,4 +1,5 @@
-﻿#include "TextureManager.h"
+﻿#include "Pch.h"
+#include "TextureManager.h"
 
 #include "Texture.h"
 #include "Loader/TextureLoader.h"

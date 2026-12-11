@@ -1,4 +1,5 @@
-﻿#include "Camera.h"
+﻿#include "Pch.h"
+#include "Camera.h"
 
 
 #include <numbers>

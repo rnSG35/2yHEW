@@ -1,4 +1,4 @@
-﻿//TestVerticalSway.cpp
+﻿#include "Pch.h"
 #include "TestVerticalSway.h"
 #include "C_Mikomoto/Sway/CSwayMove.h"
 
