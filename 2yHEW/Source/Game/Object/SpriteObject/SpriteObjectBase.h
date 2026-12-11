@@ -104,6 +104,33 @@ public:
 	/// </summary>
 	/// <returns>Float2型の画像表示サイズ</returns>
 	Float2 GetSize() const override { return m_size; }
+
+	/// <summary>
+	/// 画像のどこを描画するかを設定する
+	/// </summary>
+	/// <param name="uvRect">x:左端 y:上端 z:右端 w:下端(画像の左上が0、右下が1)</param>
+	/// <remarks>CAnimationがコマを切り替えるときに使う</remarks>
+	void SetUVRect(const Float4& uvRect);
+
+	/// <summary>
+	/// 左右反転を設定する
+	/// </summary>
+	/// <param name="isFlipX">trueなら左右反転して描画する</param>
+	void SetFlipX(bool isFlipX) { m_isFlipX = isFlipX; }
+
+	/// <summary>
+	/// 左右反転しているか取得する
+	/// </summary>
+	/// <returns>bool型</returns>
+	bool IsFlipX() const { return m_isFlipX; }
+
+	/// <summary>
+	/// 描画する画像を差し替える
+	/// </summary>
+	/// <param name="filePath">string型　画像のパス。空ならコンストラクタで指定した画像に戻す</param>
+	/// <returns>bool型　true:成功　false:読み込み失敗</returns>
+	/// <remarks>初期化前に呼んだ場合は、初期化のときに読み込む</remarks>
+	bool ChangeTexture(const std::string& filePath);
 protected:
 
 	virtual void OnInit() {};			//派生用
@@ -117,18 +144,34 @@ private:
 	/// </summary>
 	void UpdateColliderSize();
 
+	/// <summary>
+	/// サイズを指定してイなkれ場、「画像の大きさxUVの範囲」にする
+	/// </summary>
+	void ApplyDefaultSize();
+
 	//読み込んだTexture
 	std::shared_ptr<Texture> m_texture;
 
 	//string型、派生クラスのコンストラクタで設定する画像パス
 	std::string m_filePath;
 
+	//今描画している画像のパス
+	std::string m_currentTexturePath;
+
 	//Float2型、画像の表示サイズ
 	Float2 m_size = FLOAT2_ZERO;
+
+	Float4 m_uvRect = UV_RECT_FULL;
 
 	//Float4型、描画するときに画像に掛ける色
 	Float4 m_color = COLOR_WHITE;
 
 	//eSpriteBlendMode、描画時の合成方法
 	eSpriteBlendMode m_blendMode = eSpriteBlendMode::ALPHA;
+
+	//左右反転するか
+	bool m_isFlipX = false;
+
+	//SetSize()で大きさを指定したかどうか
+	bool m_isSizeSpecified = false;
 };

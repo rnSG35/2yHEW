@@ -142,6 +142,7 @@
     </Link>
   </ItemDefinitionGroup>
   <ItemGroup>
+    <ClCompile Include="Source\Game\Component\C_Mikomoto\Animation\CAnimation.cpp" />
     <ClCompile Include="Source\Game\Component\Camera\CCameraZoom.cpp" />
     <ClCompile Include="Source\Game\Component\Camera\CCameraShake.cpp" />
     <ClCompile Include="Source\Game\Component\Camera\CCameraFollow.cpp" />
@@ -189,6 +190,8 @@
     <ClCompile Include="Source\Game\Scene\Title\TitleScene.cpp" />
   </ItemGroup>
   <ItemGroup>
+    <ClInclude Include="Source\Game\Component\C_Mikomoto\Animation\CAnimation.h" />
+    <ClInclude Include="Source\Framework\Application\GameTime.h" />
     <ClInclude Include="Source\Game\Component\Camera\CCameraZoom.h" />
     <ClInclude Include="Source\Game\Component\Camera\CCameraShake.h" />
     <ClInclude Include="Source\Game\Component\Camera\CCameraFollow.h" />

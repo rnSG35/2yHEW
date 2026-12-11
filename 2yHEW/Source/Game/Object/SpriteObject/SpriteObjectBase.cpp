@@ -14,7 +14,7 @@
 //---------------------------------------------------------
 //コンストラクタ
 //---------------------------------------------------------
-SpriteObjectBase::SpriteObjectBase(const std::string& filePath) : m_filePath(filePath)
+SpriteObjectBase::SpriteObjectBase(const std::string& filePath) : m_filePath(filePath), m_currentTexturePath(filePath)
 {
 	//OnInit()、シーンからもすぐにを使える
 	AddComponent<CShowObject>();
@@ -25,7 +25,7 @@ SpriteObjectBase::SpriteObjectBase(const std::string& filePath) : m_filePath(fil
 //---------------------------------------------------------
 bool SpriteObjectBase::Initialize()
 {
-	if (m_filePath.empty())
+	if (m_currentTexturePath.empty())
 	{
 		DebugLogWrite("SpriteObjectBaseのファイルパスが空 / The file path for SpriteObjectBase is empty");
 		return false;
@@ -39,15 +39,23 @@ bool SpriteObjectBase::Initialize()
 		return false;
 	}
 
-	//サイズが設定されていなければ、読み込んだ画像本来のサイズを使用する
-	if (m_size.x <= 0.0f)
-	{
-		m_size.x = static_cast<float>(m_texture->GetWidth());
-	}
-	if (m_size.y <= 0.0f)
-	{
-		m_size.y = static_cast<float>(m_texture->GetHeight());
-	}
+	////サイズが設定されていなければ、読み込んだ画像本来のサイズを使用する
+	//if (m_size.x <= 0.0f)
+	//{
+	//	m_size.x = static_cast<float>(m_texture->GetWidth());
+	//}
+	//if (m_size.y <= 0.0f)
+	//{
+	//	m_size.y = static_cast<float>(m_texture->GetHeight());
+	//}
+
+
+	//サイズを指定していなければ、1コマの大きさ(UVが画像全体なら画像の大きさ)にする
+	ApplyDefaultSize();
+
+	//当たり判定にも反映(サイズを指定していた場合のため)
+	UpdateColliderSize();
+
 
 	//画像の大きさで決まったサイズを当たり判定にも反映
 	UpdateColliderSize();
@@ -91,6 +99,13 @@ void SpriteObjectBase::Draw()
 	Float3 position = GetTransform().GetPosition();
 	Float3 rotation = GetTransform().GetRotation();
 
+	Float4 uvRect = m_uvRect;
+
+	if (m_isFlipX)
+	{
+		std::swap(uvRect.x, uvRect.z);
+	}
+
 	SpriteRenderer::GetInstance().Draw(
 		m_texture.get(),
 		position.x,
@@ -99,7 +114,8 @@ void SpriteObjectBase::Draw()
 		m_size.y,
 		m_color,
 		m_blendMode,
-		rotation.z);
+		rotation.z,
+		uvRect);
 
 	OnDraw();
 }
@@ -150,6 +166,9 @@ void SpriteObjectBase::SetSize(const Float2& size)
 {
 	m_size = size;
 
+	//指定した大きさを使う(1コマの大きさで上書きしないようにする)
+	m_isSizeSpecified = true;
+
 	//サイズ変更があったら当たり判定も変える
 	UpdateColliderSize();
 }
@@ -159,10 +178,10 @@ void SpriteObjectBase::SetSize(const Float2& size)
 //---------------------------------------------------------
 void SpriteObjectBase::SetSize(float width, float height)
 {
-	m_size = Float2(width, height);
+	SetSize(Float2(width, height));
 
-	//サイズ変更があったら当たり判定も変える
-	UpdateColliderSize();
+	////サイズ変更があったら当たり判定も変える
+	//UpdateColliderSize();
 }
 
 //---------------------------------------------------------
@@ -195,6 +214,56 @@ void SpriteObjectBase::SetBlendMode(eSpriteBlendMode blendMode)
 	m_blendMode = blendMode;
 }
 
+//---------------------------------------------------------
+//画像のどこを描画するか設定
+//---------------------------------------------------------
+void SpriteObjectBase::SetUVRect(const Float4& uvRect)
+{
+	//1コマの大きさ(UVの幅・高さ)が変わったときだけ、表示サイズを計算し直す
+	//コマが変わるたびに毎フレーム呼ばれるので、同じ大きさのコマなら当たり判定の更新などをしないようにするため
+	const float EPSILON = 0.000001f;
+	const bool isSpanChanged =
+		std::fabs((uvRect.z - uvRect.x) - (m_uvRect.z - m_uvRect.x)) > EPSILON ||
+		std::fabs((uvRect.w - uvRect.y) - (m_uvRect.w - m_uvRect.y)) > EPSILON;
+
+	m_uvRect = uvRect;
+
+	if (isSpanChanged)	ApplyDefaultSize();
+}
+
+//---------------------------------------------------------
+//画像を差し替える
+//---------------------------------------------------------
+bool SpriteObjectBase::ChangeTexture(const std::string& filePath)
+{
+	//空ならコンストラクタで指定した画像に戻す
+	const std::string& newPath = filePath.empty() ? m_filePath : filePath;
+
+	//同じ画像なら何もしない(アニメーションを切り替えるたびに読み込まないようにするため)
+	if (newPath == m_currentTexturePath && m_texture)	return true;
+
+	m_currentTexturePath = newPath;
+
+	//まだ初期化していなければ、Initialize()で読み込む
+	if (m_texture == nullptr)	return true;
+
+	//TextureManagerが同じ画像を使い回すので、何度切り替えても読み込みは1回だけ
+	std::shared_ptr<Texture> texture = TextureManager::GetInstance().LoadTexture(newPath);
+
+	if (texture == nullptr)
+	{
+		DebugLogWrite("画像の差し替え失敗 / Failed to change texture");
+		return false;
+	}
+
+	m_texture = texture;
+
+	//画像の大きさが変わった場合に備えて、1コマの大きさを計算し直す
+	ApplyDefaultSize();
+
+	return true;
+}
+
 void SpriteObjectBase::UpdateColliderSize()
 {
 	//当たり判定がついていないオブジェクトでは何もしない
@@ -204,4 +273,25 @@ void SpriteObjectBase::UpdateColliderSize()
 		//サイズを変えたら、GetSize()で取り直して当たり判定も変える
 		collider->SetCollisionSize(GetSize());
 	}
+}
+
+//---------------------------------------------------------
+//1コマの大きさを表示サイズにする
+//---------------------------------------------------------
+void SpriteObjectBase::ApplyDefaultSize()
+{
+	//大きさを指定している、または画像がまだないときは何もしない
+	if (m_isSizeSpecified || m_texture == nullptr)	return;
+
+	//UVの幅・高さ(左右反転で負になっても大丈夫なように絶対値)
+	const float uvWidth = std::fabs(m_uvRect.z - m_uvRect.x);
+	const float uvHeight = std::fabs(m_uvRect.w - m_uvRect.y);
+
+	//画像の大きさ×UVの範囲＝1コマの大きさ
+	m_size = Float2(
+		static_cast<float>(m_texture->GetWidth()) * uvWidth,
+		static_cast<float>(m_texture->GetHeight()) * uvHeight);
+
+	//当たり判定も1コマの大きさにする
+	UpdateColliderSize();
 }

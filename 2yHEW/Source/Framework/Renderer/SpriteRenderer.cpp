@@ -482,7 +482,7 @@ bool SpriteRenderer::CreateDepthStencilState()
 //画像描画
 //---------------------------------------------------------
 void SpriteRenderer::Draw(Texture* pTexture, float x, float y, float width, float height, const Float4& color,
-	eSpriteBlendMode blendMode, float rotationDegrees)
+	eSpriteBlendMode blendMode, float rotationDegrees,const Float4& uvRect)
 {
 	if (pTexture == nullptr)
 	{
@@ -535,17 +535,26 @@ void SpriteRenderer::Draw(Texture* pTexture, float x, float y, float width, floa
 	const Float2 leftBottom = toWorld(-halfWidth, -halfHeight);
 	const Float2 rightBottom = toWorld(halfWidth, -halfHeight);
 
+	//UVの範囲
+	//今までは0と1で固定(画像全体)だったが、
+	//スプライトシートの1コマだけを使えるように、受け取った範囲を使う
+	const float uvLeft = uvRect.x;
+	const float uvTop = uvRect.y;
+	const float uvRight = uvRect.z;
+	const float uvBottom = uvRect.w;
+
 	//四角形を構成する6頂点
 	sSpriteVertex vertices[6] =
 	{
-		{ { leftTop.x		, leftTop.y		, 0.0f, 1.0f },{ 1.0f,1.0f,1.0f,1.0f },{ 0.0f,0.0f } },
-		{ { rightTop.x		, rightTop.y	, 0.0f, 1.0f },{ 1.0f,1.0f,1.0f,1.0f },{ 1.0f,0.0f } },
-		{ { leftBottom.x	, leftBottom.y	, 0.0f, 1.0f },{ 1.0f,1.0f,1.0f,1.0f },{ 0.0f,1.0f } },
+		{ { leftTop.x		, leftTop.y		, 0.0f, 1.0f },{ 1.0f,1.0f,1.0f,1.0f },{ uvLeft,  uvTop } },
+		{ { rightTop.x		, rightTop.y	, 0.0f, 1.0f },{ 1.0f,1.0f,1.0f,1.0f },{ uvRight, uvTop } },
+		{ { leftBottom.x	, leftBottom.y	, 0.0f, 1.0f },{ 1.0f,1.0f,1.0f,1.0f },{ uvLeft,  uvBottom } },
 
-		{ { leftBottom.x	, leftBottom.y	, 0.0f, 1.0f },{ 1.0f,1.0f,1.0f,1.0f },{ 0.0f,1.0f } },
-		{ { rightTop.x		, rightTop.y	, 0.0f, 1.0f },{ 1.0f,1.0f,1.0f,1.0f },{ 1.0f,0.0f } },
-		{ { rightBottom.x	, rightBottom.y	, 0.0f, 1.0f },{ 1.0f,1.0f,1.0f,1.0f },{ 1.0f,1.0f } },
+		{ { leftBottom.x	, leftBottom.y	, 0.0f, 1.0f },{ 1.0f,1.0f,1.0f,1.0f },{ uvLeft,  uvBottom } },
+		{ { rightTop.x		, rightTop.y	, 0.0f, 1.0f },{ 1.0f,1.0f,1.0f,1.0f },{ uvRight, uvTop } },
+		{ { rightBottom.x	, rightBottom.y	, 0.0f, 1.0f },{ 1.0f,1.0f,1.0f,1.0f },{ uvRight, uvBottom } },
 	};
+
 
 	//頂点バッファを置き換え可能な状態にする
 	D3D11_MAPPED_SUBRESOURCE mappedResource = {};

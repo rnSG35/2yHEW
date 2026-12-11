@@ -6,6 +6,7 @@
 #include "Transform.h"
 #include "C_Mikomoto/Collision/CBoxCollider.h"
 #include "C_Mikomoto/RigidBody/CRigidBody.h"
+#include "C_Mikomoto/Animation/CAnimation.h"
 //#include "Math/MathTypes.h"
 
 #include "DebugSystem/DebugLineRenderer.h"
@@ -52,6 +53,17 @@ void Player::OnInit()
 	{
 		m_pRigidbody->SetGravityComponent(m_pGravity);
 	}
+
+	m_pPlayerAnimation = AddComponent<CAnimation>().get();
+	//共通の画像と分割数
+	m_pPlayerAnimation->SetSpriteSheet(3, 4);
+
+	m_pPlayerAnimation->SetAnimation("Idle", 0, 2, 0.5f, true);
+	m_pPlayerAnimation->SetAnimation("Left", 3, 5, 0.5f, true);
+	m_pPlayerAnimation->SetAnimation("Right", 6, 8, 0.5f, true);
+
+	m_pPlayerAnimation->PlayAnimation("Idle");
+
 }
 
 
@@ -78,10 +90,19 @@ void Player::OnUpdate()
 		{
 			//左右を押している間、移動する(上下は重力に任せる)
 			float moveX = 0.0f;
-			if (m_pInput->GetKeyPress(VK_LEFT) || m_pInput->GetKeyPress(VK_A)) { moveX -= m_moveSpeed; }
-			if (m_pInput->GetKeyPress(VK_RIGHT) || m_pInput->GetKeyPress(VK_D)) { moveX += m_moveSpeed; }
+			if (m_pInput->GetKeyPress(VK_LEFT) || m_pInput->GetKeyPress(VK_A))
+			{
+				moveX -= m_moveSpeed;
+				m_pPlayerAnimation->PlayAnimation("Left");
+			}
+			if (m_pInput->GetKeyPress(VK_RIGHT) || m_pInput->GetKeyPress(VK_D))
+			{
+				moveX += m_moveSpeed;
+				m_pPlayerAnimation->PlayAnimation("Right");
+			}
 
-			/*m_pPlayerTransform->*/GetTransform().Translate({ moveX, 0.0f, 0.0f });
+
+			GetTransform().Translate({ moveX, 0.0f, 0.0f });
 
 			//スペースキーでジャンプ(地面に立っているときだけ飛べる)
 			if (m_pRigidbody && m_pInput->GetKeyTrigger(VK_SPACE))

@@ -1,5 +1,7 @@
 ﻿#include "Pch.h"
 #include "Application.h"
+
+#include "GameTime.h"
 #include "FpsManager.h"
 #include "Graphics/Graphics.h"
 #include "GameManager.h"
@@ -86,6 +88,9 @@ void Application::AppLoop()
 			{
 				continue;
 			}
+
+			//経過時間をGameTimeに渡す(アニメーションなどが使う)
+			GameTime::SetDeltaTime(fpsManager.GetDeltaTime());
 
 			//シーンのUpdate()の中でImGuiの画面を作れるようにするためにgame.update()より前に
 			ImGuiManager::BeginFrame();

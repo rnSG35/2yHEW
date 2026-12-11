@@ -16,6 +16,11 @@ enum class eSpriteBlendMode
 	ADDITIVE//光などに使う加算合成
 };
 
+//画像全体を使うときのUVの範囲
+//x:左端 y:上端 z:右端 w:下端(画像の左上が0、右下が1)
+inline constexpr Float4 UV_RECT_FULL(0.0f, 0.0f, 1.0f, 1.0f);
+
+
 class SpriteRenderer
 {
 public:
@@ -51,7 +56,8 @@ public:
 		float height,
 		const Float4& color,
 		eSpriteBlendMode blendMode = eSpriteBlendMode::ALPHA,
-		float rotationDegrees = 0.0f);
+		float rotationDegrees = 0.0f,
+		const Float4& ucRect = UV_RECT_FULL);
 
 	/// <summary>
 	/// 終了処理
