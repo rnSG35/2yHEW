@@ -95,9 +95,3 @@ private:
 	//どこに付いているのかが分からなくなるため
 	friend class GameObject;
 };
-
-template<class T>
-inline std::shared_ptr<T> ComponentBase::GetComponent() const
-{
-	return std::shared_ptr<T>();
-}

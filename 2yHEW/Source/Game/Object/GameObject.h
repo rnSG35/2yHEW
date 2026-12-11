@@ -218,3 +218,8 @@ private:
 	//デバッグ用のウィンドウを表示するかどうか
 	bool m_isDebugGuiVisible = false;
 };
+
+template<class T>std::shared_ptr<T> ComponentBase::GetComponent() const
+{
+	return m_pOwner ? m_pOwner->GetComponent<T>() : nullptr;
+}
