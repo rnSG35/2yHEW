@@ -23,6 +23,24 @@ public:
 	/// </summary>
 	void Update() override;
 
+	/// <summary>
+	/// 揺れの幅を変える
+	/// </summary>
+	/// <param name="amplitude">中心から端までのピクセル数</param>
+	void SetAmplitude(float amplitude) { m_amplitude = amplitude; }
+
+	/// <summary>
+	/// 揺れの速さを変える
+	/// </summary>
+	/// <param name="speedDegrees">1フレームに進む角度(度)</param>
+	void SetSpeed(float speedDegrees) { m_speedDegrees = speedDegrees; }
+
+	/// <summary>
+	/// 揺れの幅を取得する
+	/// </summary>
+	/// <returns>揺れの幅</returns>
+	float GetAmplitude() const { return m_amplitude; }
+
 protected:
 	/// <summary>
 	/// デバッグ用の表示(持ち主のウィンドウに、今の揺れの量を出す)
