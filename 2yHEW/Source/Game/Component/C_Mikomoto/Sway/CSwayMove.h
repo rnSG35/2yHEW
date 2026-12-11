@@ -29,6 +29,11 @@ protected:
 	/// </summary>
 	void OnDebugGui() override;
 
+	/// <summary>
+	/// 向こうになったときにずらした分を戻す
+	/// </summary>
+	void OnDisable() override;
+
 private:
 	//揺れる向き
 	eSwayAxis m_axis;

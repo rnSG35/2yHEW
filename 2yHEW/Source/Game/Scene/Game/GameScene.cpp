@@ -10,6 +10,7 @@
 #include "SO_Mikomoto/TestObject/Next/TestVerticalSway.h"
 #include "SO_Mikomoto/Player/Player.h"
 #include "SO_Mikomoto/Ground/Ground.h"
+#include "SO_Mikomoto/TestObject/TestObject.h"
 
 //---------------------------------------------------------
 //初期化
@@ -20,7 +21,7 @@ bool GameScene::Init()
 	//DebugLogWrite("GameScene初期化 / GameScene Init");
 
 	//追加した順番に描画される(後の者が手前)
-	AddGameObject<TestObject>(Float2(0.0f,200.0f));
+	m_pTestObject = AddGameObject<TestObject>(Float2(0.0f,200.0f));
 	AddGameObject<TestSideSway>(Float2(-400.0f, 200.0f));
 	AddGameObject<TestVerticalSway>(Float2(400.0f, 200.0f));
 	TestSideSway* pSpecialTest = AddGameObject<TestSideSway>(Float2(0.0f, -100.0f));
@@ -55,6 +56,23 @@ void GameScene::Update()
 	{
 		ChangeScene(TITLE);
 	}
+
+	if (m_pTestObject && m_input.GetKeyTrigger(VK_F))
+	{
+		std::shared_ptr<CSwayMove> sway = m_pTestObject->GetComponent<CSwayMove>();
+	
+		if (!sway)
+		{
+			//まだついていない場合は追加する
+			m_pTestObject->AddComponent<CSwayMove>(eSwayAxis::HORIZONTAL, 100.0f, 3.0f);
+		}
+		else
+		{
+			//すでについている場合
+			sway->SetEnabled(!sway->IsEnabled());
+		}
+	}
+
 	//F1キーで、すべての当たり判定の表示を切り替える(確認用)
 	if (m_input.GetKeyTrigger(VK_F1))
 	{
@@ -76,8 +94,6 @@ void GameScene::Draw()
 //---------------------------------------------------------
 void GameScene::UnInit()
 {
-	//配列が解放される前に、参照を消しておく
-	m_pPlayer = nullptr;
 	//オブジェクトの解放は基底クラスに任せる
 	SceneBase::UnInit();
 }

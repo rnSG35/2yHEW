@@ -61,3 +61,26 @@ void CSwayMove::OnDebugGui()
 	ImGui::Text("Sway(%s) offset:%.2f", m_axis == eSwayAxis::HORIZONTAL ? "左右" : "上下", m_previousOffset);
 #endif
 }
+
+void CSwayMove::OnDisable()
+{
+	//持ち主がいなければ何もしない
+	if (m_pOwner == nullptr)
+	{
+		return;
+	}
+
+	//今ずらしている分だけ逆に動かして、位置を戻す
+	if (m_axis == eSwayAxis::HORIZONTAL)
+	{
+		GetTransform().Translate({ -m_previousOffset,0.0f,0.0f });
+	}
+	else
+	{
+		GetTransform().Translate({ 0.0f,-m_previousOffset,0.0f });
+	}
+
+	//次に有効にしたとき、中心から揺れ始めるようにする
+	m_previousOffset = 0.0f;
+	m_angleDegrees = 0.0f;
+}
