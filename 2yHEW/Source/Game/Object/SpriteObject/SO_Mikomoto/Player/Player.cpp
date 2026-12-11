@@ -31,7 +31,7 @@ void Player::OnInit()
 	SetPosition(Float2(500.0f, 0.0f));
 
 	//サイズ
-	SetSize(Float2(550.0f, 500.0f));
+	SetSize(Float2(250.0f, 250.0f));
 
 	//色は画像のまま
 	SetColor(COLOR_WHITE);
