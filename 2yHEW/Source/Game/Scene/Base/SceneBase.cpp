@@ -79,7 +79,7 @@ void SceneBase::DrawGameObjects()
 	//SpriteRenderer::GetInstance().SetViewProjection(m_camera.GetViewProjectionMatrix());
 		//このシーンのカメラで描画する
 	const XMMATRIX viewProjection = m_pMainCamera->GetViewProjectionMatrix();
-	SpriteRenderer::GetInstance().SetViewProjection(viewProjection);
+	SpriteRenderer::GetInstance().Begin(viewProjection);
 
 	m_drawObjects.clear();
 
@@ -103,6 +103,7 @@ void SceneBase::DrawGameObjects()
 	{
 		pGameObject->Draw();
 	}
+	SpriteRenderer::GetInstance().End();
 
 	//当たり判定の枠を作る
 	CollisionManager::GetInstance().DrawDebug();

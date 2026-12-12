@@ -36,7 +36,7 @@ void TestObject::OnInit()
 	else DebugLogWrite("TestにCShowObjectが付いていない / CShowObject not found in Test");
 
 	//当たり判定(動かないものとして置く)
-	std::shared_ptr<CBoxCollider> collider = AddComponent<CBoxCollider>(false);
+	std::shared_ptr<CBoxCollider> collider = AddComponent<CBoxCollider>(true);
 	collider->SetStatic(true);
 
 	//派生クラスの初期化処理

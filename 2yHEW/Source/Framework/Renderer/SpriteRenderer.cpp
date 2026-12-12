@@ -31,6 +31,11 @@ namespace
 	//度をラジアンに変換するための値
 	//sin,cosはラジアンで解散するが、度のほうがわかりやすいはずなので、描画の直前で変換
 	constexpr float DEG_TO_RAD = std::numbers::pi_v<float> / 180.0f;
+
+	//1枚あたりの頂点数
+	constexpr UINT VERTICES_PER_SPRITE = 6;
+	//1枚あたりのfloatの数
+	constexpr size_t FLOATS_PER_VERTEX = sizeof(sSpriteVertex) / sizeof(float);
 }
 
 //---------------------------------------------------------
@@ -76,6 +81,9 @@ bool SpriteRenderer::Initialize(UINT screenWidth, UINT screenHeight)
 		DebugLogWrite("SpriteRendererの頂点バッファ作成失敗 /Failed to create a vertex buffer for SpriteRenderer");
 		return false;
 	}
+	//毎フレームのメモリ確保を減らすため、先に最大の大きさを確保しておく
+	m_vertexData.reserve(static_cast<size_t>(MAX_SPRITE_COUNT) * VERTICES_PER_SPRITE * FLOATS_PER_VERTEX);
+
 
 	//定数バッファ作成
 	if (!CreateConstantBuffer())
@@ -104,7 +112,7 @@ bool SpriteRenderer::Initialize(UINT screenWidth, UINT screenHeight)
 		DebugLogWrite("SpriteRendererのDepthStencilState作成失敗 / Failed to create a DepthStencilState for SpriteRenderer");
 		return false;
 	}
-	
+
 	//デバッグ用の線を描く仕組みを初期化(Releaseでは何もしない)
 	if (!DebugLineRenderer::GetInstance().Initialize())
 	{
@@ -114,6 +122,54 @@ bool SpriteRenderer::Initialize(UINT screenWidth, UINT screenHeight)
 
 	DebugLogWrite("SpriteRenderer初期化成功 / SpriteRenderer initialization successful");
 	return true;
+}
+
+//---------------------------------------------------------
+//描画の開始
+//---------------------------------------------------------
+void SpriteRenderer::Begin(const DirectX::XMMATRIX& viewProjectionMatrix)
+{
+	ID3D11DeviceContext* pContext = Graphics::GetInstance().GetContext();
+	if (pContext == nullptr) return;
+	SetViewProjection(viewProjectionMatrix);
+
+	//定数バッファに1回だけ送る
+	ConstantBufferData constantBufferData = {};
+	constantBufferData.vertexColor = COLOR_WHITE;
+
+	XMMATRIX identityMatrix = XMMatrixIdentity();
+	XMStoreFloat4x4(&constantBufferData.matrixTex, identityMatrix);
+	XMStoreFloat4x4(&constantBufferData.matrixWorld, identityMatrix);
+
+	//C++のHLSLで並べ方を合わせる
+	XMStoreFloat4x4(&constantBufferData.matrixProj, XMMatrixTranspose(viewProjectionMatrix));
+	D3D11_MAPPED_SUBRESOURCE mappedConstantBuffer = {};
+	HRESULT mapConstantBufferResult = pContext->Map(
+		m_constantBuffer.Get(),
+		0,
+		D3D11_MAP_WRITE_DISCARD,
+		0,
+		&mappedConstantBuffer);
+	if (FAILED(mapConstantBufferResult))
+	{
+		DebugLogWrite("Sprite定数バッファのMap失敗 / Sprite Constant Buffer Map Failure");
+		return;
+	}
+	memcpy(mappedConstantBuffer.pData, &constantBufferData, sizeof(constantBufferData));
+	pContext->Unmap(m_constantBuffer.Get(), 0);
+
+	//前のフレームの残りを消して、ためる準備をする
+	m_vertexData.clear();
+	m_pCurrentSrv = nullptr;
+	m_isBegun = true;
+
+}
+
+void SpriteRenderer::End()
+{
+	//残っている分を描く
+	Flush();
+	m_isBegun = false;
 }
 
 bool SpriteRenderer::LoadVertexShaderBlob(const wchar_t* csoPath, const wchar_t* hlslPath, ComPtr<ID3DBlob>& shaderBlob)
@@ -297,7 +353,7 @@ bool SpriteRenderer::CreateVertexBuffer()
 
 	//四角形は三角形2枚で
 	D3D11_BUFFER_DESC vertexBufferDesc = {};
-	vertexBufferDesc.ByteWidth = sizeof(sSpriteVertex) * 6;
+	vertexBufferDesc.ByteWidth = sizeof(sSpriteVertex) * VERTICES_PER_SPRITE * MAX_SPRITE_COUNT;
 	//毎回画像の位置は大きさを書き換えるため、D3D11_USAGE_DYNAMICを使用
 	vertexBufferDesc.Usage = D3D11_USAGE_DYNAMIC;
 	vertexBufferDesc.BindFlags = D3D11_BIND_VERTEX_BUFFER;
@@ -478,11 +534,76 @@ bool SpriteRenderer::CreateDepthStencilState()
 	return true;
 }
 
+void SpriteRenderer::Flush()
+{
+	//ためていなければ何もしない
+	if (m_vertexData.empty() || m_pCurrentSrv == nullptr) return;
+
+	ID3D11DeviceContext* pContext = Graphics::GetInstance().GetContext();
+
+	if (pContext == nullptr)
+	{
+		m_vertexData.clear();
+		return;
+	}
+
+	//ためた頂点をまとめて頂点バッファにコピー
+	D3D11_MAPPED_SUBRESOURCE mappedResource = {};
+	HRESULT mapVertexBufferResult = pContext->Map(m_vertexBuffer.Get(), 0, D3D11_MAP_WRITE_DISCARD, 0, &mappedResource);
+
+	if (FAILED(mapVertexBufferResult))
+	{
+		DebugLogWrite("Sprite頂点バッファのMap失敗 / SpriteVertexBuffer Mapping Failure");
+		m_vertexData.clear();
+		return;
+	}
+	memcpy(mappedResource.pData, m_vertexData.data(), m_vertexData.size() * sizeof(float));
+	pContext->Unmap(m_vertexBuffer.Get(), 0);
+
+	//頂点バッファ・入力レイアウト・形
+	UINT stride = sizeof(sSpriteVertex);
+	UINT offset = 0;
+	ID3D11Buffer* pVertexBuffer = m_vertexBuffer.Get();
+	pContext->IASetVertexBuffers(0, 1, &pVertexBuffer, &stride, &offset);
+	pContext->IASetInputLayout(m_inputLayout.Get());
+	pContext->IASetPrimitiveTopology(D3D11_PRIMITIVE_TOPOLOGY_TRIANGLELIST);
+
+	//シェーダーと定数バッファ(カメラの行列はBegin()で送ってある)
+	pContext->VSSetShader(m_vertexShader.Get(), nullptr, 0);
+	pContext->PSSetShader(m_pixelShader.Get(), nullptr, 0);
+	ID3D11Buffer* pConstantBuffer = m_constantBuffer.Get();
+	pContext->VSSetConstantBuffers(0, 1, &pConstantBuffer);
+
+	//画像とサンプラー
+	pContext->PSSetShaderResources(0, 1, &m_pCurrentSrv);
+	ID3D11SamplerState* pSamplerState = m_samplerState.Get();
+	pContext->PSSetSamplers(0, 1, &pSamplerState);
+
+	//合成方法
+	ID3D11BlendState* pBlendState =
+		(m_currentBlendMode == eSpriteBlendMode::ADDITIVE) ? m_additiveBlendState.Get() : m_alphaBlendState.Get();
+
+	const float BLEND_FACTOR[4] = { 0.0f, 0.0f, 0.0f, 0.0f };
+	pContext->OMSetBlendState(pBlendState, BLEND_FACTOR, 0xffffffff);
+	pContext->OMSetDepthStencilState(m_depthStencilState.Get(), 0);
+
+	//ためた頂点をまとめて描く
+	const UINT vertexCount = static_cast<UINT>(m_vertexData.size() / FLOATS_PER_VERTEX);
+	pContext->Draw(vertexCount, 0);
+
+	//ほかの描画(DebugLineRendererなど)へ影響を残さないように戻す
+	pContext->OMSetBlendState(nullptr, nullptr, 0xffffffff);
+	pContext->OMSetDepthStencilState(nullptr, 0);
+
+	//描いた分を空にする(確保したメモリは残るので使い回せる)
+	m_vertexData.clear();
+}
+
 //---------------------------------------------------------
 //画像描画
 //---------------------------------------------------------
 void SpriteRenderer::Draw(Texture* pTexture, float x, float y, float width, float height, const Float4& color,
-	eSpriteBlendMode blendMode, float rotationDegrees,const Float4& uvRect)
+	eSpriteBlendMode blendMode, float rotationDegrees, const Float4& uvRect)
 {
 	if (pTexture == nullptr)
 	{
@@ -543,138 +664,54 @@ void SpriteRenderer::Draw(Texture* pTexture, float x, float y, float width, floa
 	const float uvRight = uvRect.z;
 	const float uvBottom = uvRect.w;
 
-	//四角形を構成する6頂点
-	sSpriteVertex vertices[6] =
-	{
-		{ { leftTop.x		, leftTop.y		, 0.0f, 1.0f },{ 1.0f,1.0f,1.0f,1.0f },{ uvLeft,  uvTop } },
-		{ { rightTop.x		, rightTop.y	, 0.0f, 1.0f },{ 1.0f,1.0f,1.0f,1.0f },{ uvRight, uvTop } },
-		{ { leftBottom.x	, leftBottom.y	, 0.0f, 1.0f },{ 1.0f,1.0f,1.0f,1.0f },{ uvLeft,  uvBottom } },
 
-		{ { leftBottom.x	, leftBottom.y	, 0.0f, 1.0f },{ 1.0f,1.0f,1.0f,1.0f },{ uvLeft,  uvBottom } },
-		{ { rightTop.x		, rightTop.y	, 0.0f, 1.0f },{ 1.0f,1.0f,1.0f,1.0f },{ uvRight, uvTop } },
-		{ { rightBottom.x	, rightBottom.y	, 0.0f, 1.0f },{ 1.0f,1.0f,1.0f,1.0f },{ uvRight, uvBottom } },
+	//Begin()を呼び忘れていたら描かない
+	//定数バッファ(カメラの行列)が送られておらず、正しい位置に描けないため
+	if (!m_isBegun)
+	{
+		DebugLogWrite("SpriteRenderer::Begin()が呼ばれていない / SpriteRenderer::Begin() was not called");
+		return;
+	}
+
+	ID3D11ShaderResourceView* pSrv = pTexture->GetSRV();
+
+	//画像か合成方法が前と違ったら、それまでの分を先に描く
+	//1回のDrawで使える画像と合成方法は1つだけなので、
+	//違うものが来たら、まとめる単位を区切る
+	//描く順番は変えないので、前後関係(zの順番)は今まで通り守られる
+	if (pSrv != m_pCurrentSrv || blendMode != m_currentBlendMode)
+	{
+		Flush();
+		m_pCurrentSrv = pSrv;
+		m_currentBlendMode = blendMode;
+	}
+
+	//頂点バッファに入りきらなくなったら、いったん描く
+	const size_t maxFloatCount = static_cast<size_t>(MAX_SPRITE_COUNT) * VERTICES_PER_SPRITE * FLOATS_PER_VERTEX;
+
+	if (m_vertexData.size() + VERTICES_PER_SPRITE * FLOATS_PER_VERTEX > maxFloatCount)
+	{
+		Flush();
+	}
+
+	//---------------------------------------------------------
+	//四角形を構成する6頂点
+	//
+	//色は定数バッファではなく頂点に入れる(1枚ごとに定数バッファを書き換えずに済むため)
+	//---------------------------------------------------------
+	const sSpriteVertex vertices[VERTICES_PER_SPRITE] =
+	{
+		{ { leftTop.x,     leftTop.y,     0.0f, 1.0f },{ color.x, color.y, color.z, color.w },{ uvLeft,  uvTop } },
+		{ { rightTop.x,    rightTop.y,    0.0f, 1.0f },{ color.x, color.y, color.z, color.w },{ uvRight, uvTop } },
+		{ { leftBottom.x,  leftBottom.y,  0.0f, 1.0f },{ color.x, color.y, color.z, color.w },{ uvLeft,  uvBottom } },
+		{ { leftBottom.x,  leftBottom.y,  0.0f, 1.0f },{ color.x, color.y, color.z, color.w },{ uvLeft,  uvBottom } },
+		{ { rightTop.x,    rightTop.y,    0.0f, 1.0f },{ color.x, color.y, color.z, color.w },{ uvRight, uvTop } },
+		{ { rightBottom.x, rightBottom.y, 0.0f, 1.0f },{ color.x, color.y, color.z, color.w },{ uvRight, uvBottom } },
 	};
 
-
-	//頂点バッファを置き換え可能な状態にする
-	D3D11_MAPPED_SUBRESOURCE mappedResource = {};
-
-	HRESULT mapVertexBufferResult = pContext->Map(
-		m_vertexBuffer.Get(),
-		0,
-		D3D11_MAP_WRITE_DISCARD,
-		0,
-		&mappedResource);
-
-	if (FAILED(mapVertexBufferResult))
-	{
-		DebugLogWrite("Sprite頂点バッファのMap失敗 / SpriteVertexBuffer Mapping Failure");
-		return;
-	}
-
-	//頂点情報をGPUにコピー
-	memcpy(mappedResource.pData, vertices, sizeof(vertices));
-
-	//頂点バッファの書き換えを終了
-	pContext->Unmap(m_vertexBuffer.Get(), 0);
-
-	//頂点バッファをDirectXに設定
-	UINT stride = sizeof(sSpriteVertex);
-	UINT offset = 0;
-
-	ID3D11Buffer* vertexBuffer = m_vertexBuffer.Get();
-	pContext->IASetVertexBuffers(0, 1, &vertexBuffer, &stride, &offset);
-	//頂点の構造を設定
-	pContext->IASetInputLayout(m_inputLayout.Get());
-	//頂点を三角形として描画する
-	pContext->IASetPrimitiveTopology(D3D11_PRIMITIVE_TOPOLOGY_TRIANGLELIST);
-
-	//定数バッファへ送るデータを作る
-	ConstantBufferData constantBufferData = {};
-
-	//描画時に指定された色
-	constantBufferData.vertexColor = color;
-
-	XMMATRIX identityMatrix = XMMatrixIdentity();
-
-	XMStoreFloat4x4(&constantBufferData.matrixTex, identityMatrix);
-	//XMStoreFloat4x4(&constantBufferData.matrixProj, identityMatrix);
-	XMStoreFloat4x4(&constantBufferData.matrixWorld, identityMatrix);
-	XMStoreFloat4x4(&constantBufferData.matrixProj, XMMatrixTranspose(XMLoadFloat4x4(&m_viewProjection)));
-
-
-
-	//定数バッファを書き換える
-	D3D11_MAPPED_SUBRESOURCE mappedConstantBuffer = {};
-
-	HRESULT mapConstantBufferResult =
-		pContext->Map(m_constantBuffer.Get(),
-			0,
-			D3D11_MAP_WRITE_DISCARD,
-			0,
-			&mappedConstantBuffer);
-	if (FAILED(mapConstantBufferResult))
-	{
-		DebugLogWrite("Sprite定数バッファのMap失敗 / Sprite Constant Buffer Map Failure");
-		return;
-	}
-
-	memcpy(mappedConstantBuffer.pData,
-		&constantBufferData,
-		sizeof(constantBufferData));
-
-	pContext->Unmap(m_constantBuffer.Get(), 0);
-
-	//シェーダーを設定
-	pContext->VSSetShader(m_vertexShader.Get(), nullptr, 0);
-	pContext->PSSetShader(m_pixelShader.Get(), nullptr, 0);
-
-	//HLSLのregister(b0)に設定する
-	ID3D11Buffer* constantBuffer = m_constantBuffer.Get();
-
-	pContext->VSSetConstantBuffers(0, 1, &constantBuffer);
-
-	//描画する画像をピクセルシェーダーに設定
-	pTexture->SetPS(0);
-
-	//テクスチャの読み取り方法を設定
-	ID3D11SamplerState* samplerState = m_samplerState.Get();
-
-	pContext->PSSetSamplers(0, 1, &samplerState);
-
-	ID3D11BlendState* blendState = nullptr;
-	switch (blendMode)
-	{
-	case eSpriteBlendMode::ADDITIVE:
-	{
-		//レーザー、発光花火など
-		blendState = m_additiveBlendState.Get();
-		break;
-	}
-	case eSpriteBlendMode::ALPHA:
-	{
-		//UI、通常画像、煙など
-		blendState = m_alphaBlendState.Get();
-		break;
-	}
-	default:
-	{
-		//UI、通常画像、煙など
-		blendState = m_alphaBlendState.Get();
-		break;
-	}
-	}
-
-	//透過を有効に
-	float blendFactor[4] = { 0.0f,0.0f,0.0f,0.0f };
-	pContext->OMSetBlendState(/*m_alphaBlendState.Get()*/blendState, blendFactor, 0xffffffff);
-	//深度テストを無効にする
-	pContext->OMSetDepthStencilState(m_depthStencilState.Get(), 0);
-	//6頂点を描画
-	pContext->Draw(6, 0);
-	//次の3D描画などへ影響を残さないようにブレンドステートを解除
-	pContext->OMSetBlendState(nullptr, nullptr, 0xffffffff);
-	pContext->OMSetDepthStencilState(nullptr, 0);
+	//配列の最後に足す(まだ描かない)
+	const float* pVertexFloats = reinterpret_cast<const float*>(vertices);
+	m_vertexData.insert(m_vertexData.end(), pVertexFloats, pVertexFloats + VERTICES_PER_SPRITE * FLOATS_PER_VERTEX);
 }
 
 //---------------------------------------------------------
@@ -691,6 +728,8 @@ void SpriteRenderer::UnInitialize()
 	m_depthStencilState.Reset();
 	m_additiveBlendState.Reset();
 	m_alphaBlendState.Reset();
+	m_vertexData.clear();
+	m_pCurrentSrv = nullptr;
 
 	DebugLogWrite("SpriteRenderer終了処理完了 / SpriteRenderer Cleanup Complete");
 }

@@ -101,7 +101,6 @@ void Player::OnUpdate()
 				m_pPlayerAnimation->PlayAnimation("Right");
 			}
 
-
 			GetTransform().Translate({ moveX, 0.0f, 0.0f });
 
 			//スペースキーでジャンプ(地面に立っているときだけ飛べる)
@@ -109,6 +108,24 @@ void Player::OnUpdate()
 			{
 				m_pRigidbody->Jump(m_jumpPower);
 			}
+
+			//---------------------------------------------------------
+			//奥行きの確認用
+			//Q：手前へ(zを小さく)　E：奥へ(zを大きく)
+			//
+			//押した瞬間に1段ずつ変える(押している間ずっと変わると、
+			//どこで入れ替わったか分かりにくいため)
+			//---------------------------------------------------------
+			if (m_pInput->GetKeyTrigger(VK_Q))
+			{
+				GetTransform().Translate({ 0.0f, 0.0f, -DEPTH_STEP });
+			}
+
+			if (m_pInput->GetKeyTrigger(VK_E))
+			{
+				GetTransform().Translate({ 0.0f, 0.0f, DEPTH_STEP });
+			}
+
 		}
 	}
 	DebugLineRenderer& debugLine = DebugLineRenderer::GetInstance();

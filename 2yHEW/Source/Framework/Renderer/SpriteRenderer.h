@@ -3,6 +3,7 @@
 #include <d3d11.h>
 #include <wrl/client.h>
 #include <DirectXMath.h>
+#include <vector>
 #include "Math/MathTypes.h"
 
 class Texture;
@@ -37,6 +38,17 @@ public:
 	/// <param name="screenHeight">ウィンドウ縦幅</param>
 	/// <returns>true:成功　失敗:false</returns>
 	bool Initialize(UINT screenWidth, UINT screenHeight);
+
+	/// <summary>
+	/// 描画の開始
+	/// </summary>
+	/// <param name="viewProjectionMatrix">カメラの行列</param>
+	void Begin(const DirectX::XMMATRIX& viewProjectionMatrix);
+
+	/// <summary>
+	/// 描画の終了
+	/// </summary>
+	void End();
 
 	/// <summary>
 	/// 描画
@@ -155,6 +167,11 @@ private:
 	/// <remarks>2Dスプライトでは深度テストを使わず、書いた順番で前後関係を決めるため</remarks>
 	bool CreateDepthStencilState();
 
+	/// <summary>
+	/// ためた頂点をまとめて描き、空にする
+	/// </summary>
+	void Flush();
+
 private:
 	//頂点シェーダー
 	Microsoft::WRL::ComPtr<ID3D11VertexShader> m_vertexShader;
@@ -183,4 +200,17 @@ private:
 	//画面サイズ
 	UINT m_screenWidth = 0;
 	UINT m_screenHeight = 0;
+
+	//1回のDrawで描ける最大の枚数
+	static constexpr UINT MAX_SPRITE_COUNT = 2048;
+
+	//ためている頂点
+	//頂点の型はcppの中にある、ここではfloatの配列で持つ
+	std::vector<float> m_vertexData;
+
+	ID3D11ShaderResourceView* m_pCurrentSrv = nullptr;
+	eSpriteBlendMode m_currentBlendMode = eSpriteBlendMode::ALPHA;
+
+	//Begin()が呼ばれているか
+	bool m_isBegun = false;
 };
