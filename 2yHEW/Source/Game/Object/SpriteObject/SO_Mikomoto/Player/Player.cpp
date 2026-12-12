@@ -120,8 +120,8 @@ void Player::OnDraw()
 void Player::OnUnInit()
 {
 	m_pRigidbody = nullptr;
-
 	m_pGravity = nullptr;
+	m_pPlayerAnimation = nullptr;
 }
 
 void Player::OnCollisionEnter(GameObject* pOther)
